@@ -20,8 +20,8 @@ audio,svg{width:100%}audio{height:38px}svg{fill:#7eb09f}
 article:has(audio.playing) svg{fill:#afff96}
 @media(max-width:760px){article{grid-template-columns:1fr 60px}svg{max-height:40px}}
 </style>
-<header>BS / 02 &nbsp; · &nbsp; SOUND LIBRARY</header>
-<h1>better-sound</h1><p>6 layered cues + 15 synth previews &nbsp; / &nbsp; 48 kHz stereo &nbsp; / &nbsp; Apache 2.0</p>
+<header>BS / 04 &nbsp; · &nbsp; SOUND LIBRARY</header>
+<h1>Better Sound</h1><p>7 layered cues + 15 synth previews &nbsp; / &nbsp; 48 kHz stereo &nbsp; / &nbsp; Apache 2.0</p>
 """
 last = ""
 import json
@@ -37,6 +37,7 @@ titles = [
     "Energy blast",
     "Treasure discovery",
     "Heavy door",
+    "Rain against glass and rolling thunder",
 ]
 rows = {
     k: [k, "Layered cues", v["seconds"], title]

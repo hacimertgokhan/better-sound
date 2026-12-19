@@ -1,10 +1,11 @@
 """Layered Foley and synthesis with a reproducible event timeline."""
 
-import json, re
+import re
+from .space import reflect, weather
 from pathlib import Path
 import numpy as np
 from .texture import BANK, synth
-from scipy.signal import butter, sosfilt, resample, fftconvolve
+from scipy.signal import butter, sosfilt, resample
 from pydantic import BaseModel, Field, ConfigDict
 from .engine import SR, render
 from .train import CAT
@@ -13,6 +14,8 @@ ROOT = Path(__file__).parent
 
 SOURCES = {
     **BANK,
+    "weather/rain": 10,
+    "weather/thunder": 10,
     **{k: float(v[2]) for k, v in CAT.items()},
 }
 
@@ -22,7 +25,7 @@ def browse(query: str = "", limit: int = 15, offset: int = 0) -> list[dict]:
     terms = re.findall("[a-z0-9]+", query.lower())
 
     def label(k):
-        return (k + " " + ("" if k in BANK else CAT[k][3])).lower()
+        return (k + " " + (CAT[k][3] if k in CAT else "")).lower()
 
     keys = [k for k in SOURCES if all(w in label(k) for w in terms)]
     keys.sort(
@@ -61,7 +64,9 @@ def mix(layers, seconds, room, seed):
         start = round(l.at * SR)
         if start >= len(out):
             raise ValueError(f"Layer {i} starts beyond the end")
-        if l.source in BANK:
+        if l.source in ("weather/rain", "weather/thunder"):
+            x, rate = weather(l.source, seed + i), SR
+        elif l.source in BANK:
             x, rate = synth(l.source, seed + i), SR
 
         elif l.source in CAT:
@@ -83,13 +88,7 @@ def mix(layers, seconds, room, seed):
             x * fade[:, None] * balance * 10 ** (l.db / 20) / max(abs(x).max(), 1e-8)
         )
     if room:
-        t = np.arange(round(SR * (0.3 + room * 2))) / SR
-        for ch in range(2):
-            ir = rng.normal(size=len(t)) * np.exp(-6 * t / t[-1]) * (t > 0.018)
-            ir = sosfilt(butter(2, 5800, fs=SR, output="sos"), ir)
-            out[:, ch] += (
-                room * fftconvolve(out[:, ch], ir / np.linalg.norm(ir))[: len(out)]
-            )
+        reflect(out, room, rng)
     out = sosfilt(butter(2, 25, "highpass", fs=SR, output="sos"), out, axis=0)
     out[-960:] *= np.linspace(1, 0, 960)[:, None]
     if abs(out).max() < 1e-7:

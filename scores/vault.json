@@ -1,25 +1,53 @@
 {
   "seconds": 3.5,
-  "room": 0.42,
+  "room": 0.48,
   "layers": [
     {
       "source": "metal-small/natural",
       "at": 0,
-      "db": 0,
-      "pitch": 0,
-      "pan": 0
+      "db": -5,
+      "pitch": -3,
+      "pan": -0.17
+    },
+    {
+      "source": "impact-metal-light/short",
+      "at": 0.061,
+      "db": -7,
+      "pitch": 2,
+      "pan": -0.16
     },
     {
       "source": "creak/natural",
       "at": 0.19,
-      "db": -6,
+      "db": -9,
       "pitch": -6,
-      "pan": -0.25
+      "pan": -0.22
+    },
+    {
+      "source": "door-open/distant",
+      "at": 0.38,
+      "db": -8,
+      "pitch": -3,
+      "pan": -0.13
+    },
+    {
+      "source": "creak/short",
+      "at": 0.81,
+      "db": -13,
+      "pitch": -4,
+      "pan": -0.03
     },
     {
       "source": "door-close/natural",
       "at": 1,
-      "db": -4,
+      "db": -2,
+      "pitch": -4,
+      "pan": 0
+    },
+    {
+      "source": "impact-wood-heavy/deep",
+      "at": 1.147,
+      "db": -1,
       "pitch": -5,
       "pan": 0
     },
@@ -27,15 +55,37 @@
       "source": "impact-metal-heavy/natural",
       "at": 1.16,
       "db": 0,
-      "pitch": -8,
-      "pan": 0
+      "pitch": -7,
+      "pan": 0.05
     },
     {
-      "source": "impact",
+      "source": "impact-soft-heavy/deep",
       "at": 1.17,
-      "db": -6,
-      "pitch": 1,
-      "pan": 0
+      "db": -1,
+      "pitch": -9,
+      "pan": 0,
+      "cutoff": 350
+    },
+    {
+      "source": "metal-pot/distant",
+      "at": 1.183,
+      "db": -12,
+      "pitch": -4,
+      "pan": 0.14
+    },
+    {
+      "source": "metal-small/short",
+      "at": 1.21,
+      "db": -9,
+      "pitch": 2,
+      "pan": 0.11
+    },
+    {
+      "source": "metal-small/short",
+      "at": 1.32,
+      "db": -15,
+      "pitch": -3,
+      "pan": 0.13
     }
   ]
 }

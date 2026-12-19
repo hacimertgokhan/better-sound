@@ -10,6 +10,7 @@ Interpret the brief in the user's language. Translate source concepts to short E
 Use the better-sound MCP tools if available. Otherwise use the installed better-sound CLI. If neither exists, point to https://github.com/hacimertgokhan/better-sound#install and provide an editable score when possible.
 
 - Discover real IDs through browse or `better-sound --browse "footstep snow"`. Search one concept at a time. Try singular forms and fewer words if needed. search is only for the 15 synth presets.
+- For natural scenes, begin with the natural style. Separate the contact, weight and release. Use a quiet room outdoors. For rain or distant thunder use weather/rain and weather/thunder, each ten seconds long.
 - Arrange 1–96 layers. For a heavy door, try a latch, a quiet creak, a wood impact and a lower, delayed body. For steps, alternate takes, vary pitch slightly and pan subtly. For a distant event reduce cutoff and raise room. For music schedule beats at 60/BPM seconds. Avoid a clipped tail unless requested.
 - Call compose with the score or write JSON in the project and run `better-sound --compose cue.json`. The CLI prints a new file path. Set BETTER_SOUND_DIR to the desired destination. Keep the score to revise the same cue.
 - Confirm the output exists and its duration matches. Return a playable file link and the score. If an exact source is missing, describe any approximation. Never claim you listened if you only inspected metadata.

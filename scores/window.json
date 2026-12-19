@@ -1,0 +1,30 @@
+{
+  "seconds": 10,
+  "room": 0.06,
+  "layers": [
+    {
+      "source": "weather/rain",
+      "at": 0,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "weather/thunder",
+      "at": 1.14,
+      "db": -1,
+      "pitch": -2,
+      "pan": 0,
+      "release": 1.2
+    },
+    {
+      "source": "weather/rain",
+      "at": 0,
+      "db": -10,
+      "pitch": -5,
+      "pan": 0,
+      "cutoff": 2100,
+      "release": 0.7
+    }
+  ]
+}

@@ -55,6 +55,9 @@ if __name__ == "__main__":
     for k in PROFILES:
         x = synth(k + "/natural", 42)
         assert np.isfinite(x).all() and abs(x).max() > 0
+    a = synth("footstep-snow/natural", 77)
+    assert np.array_equal(a, synth("footstep-snow/natural", 77))
+    assert not np.array_equal(a, synth("footstep-snow/natural", 78))
     assert not list(ROOT.rglob("*.ogg"))
     for score in Path("scores").glob("*.json"):
         spec = json.loads(score.read_text())

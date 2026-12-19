@@ -1,69 +1,186 @@
 {
   "seconds": 3.6,
-  "room": 0.11,
+  "room": 0.045,
   "layers": [
+    {
+      "source": "cloth/soft",
+      "at": 0.006,
+      "db": -15,
+      "pitch": -1.0,
+      "pan": 0.13
+    },
     {
       "source": "footstep-snow/natural",
       "at": 0.08,
-      "db": 0.0,
+      "db": 0,
       "pitch": -2,
-      "pan": 0.18
+      "pan": 0.13
+    },
+    {
+      "source": "footstep-snow/soft",
+      "at": 0.145,
+      "db": -5,
+      "pitch": -4,
+      "pan": 0.13
+    },
+    {
+      "source": "impact-soft-heavy/deep",
+      "at": 0.094,
+      "db": -6,
+      "pitch": -1,
+      "pan": 0.13,
+      "cutoff": 490
+    },
+    {
+      "source": "footstep-snow/crisp",
+      "at": 0.253,
+      "db": -12,
+      "pitch": 2,
+      "pan": 0.13
+    },
+    {
+      "source": "cloth/soft",
+      "at": 0.546,
+      "db": -16,
+      "pitch": -0.6599999999999999,
+      "pan": -0.13
     },
     {
       "source": "footstep-snow/natural",
       "at": 0.62,
-      "db": -0.7,
+      "db": -1,
       "pitch": -1,
-      "pan": -0.18
+      "pan": -0.13
+    },
+    {
+      "source": "footstep-snow/soft",
+      "at": 0.69,
+      "db": -6,
+      "pitch": -3,
+      "pan": -0.13
+    },
+    {
+      "source": "impact-soft-heavy/deep",
+      "at": 0.634,
+      "db": -7,
+      "pitch": -1,
+      "pan": -0.13,
+      "cutoff": 490
+    },
+    {
+      "source": "footstep-snow/crisp",
+      "at": 0.793,
+      "db": -13,
+      "pitch": 2,
+      "pan": -0.13
+    },
+    {
+      "source": "cloth/soft",
+      "at": 1.046,
+      "db": -15,
+      "pitch": -0.31999999999999995,
+      "pan": 0.13
     },
     {
       "source": "footstep-snow/natural",
       "at": 1.12,
-      "db": -1.4,
+      "db": 0,
       "pitch": 0,
-      "pan": 0.18
+      "pan": 0.13
+    },
+    {
+      "source": "footstep-snow/soft",
+      "at": 1.195,
+      "db": -5,
+      "pitch": -4,
+      "pan": 0.13
+    },
+    {
+      "source": "impact-soft-heavy/deep",
+      "at": 1.134,
+      "db": -6,
+      "pitch": -1,
+      "pan": 0.13,
+      "cutoff": 490
+    },
+    {
+      "source": "footstep-snow/crisp",
+      "at": 1.293,
+      "db": -12,
+      "pitch": 2,
+      "pan": 0.13
+    },
+    {
+      "source": "cloth/soft",
+      "at": 1.566,
+      "db": -17,
+      "pitch": 0.020000000000000018,
+      "pan": -0.13
     },
     {
       "source": "footstep-snow/natural",
       "at": 1.64,
-      "db": -2.0999999999999996,
+      "db": -2,
       "pitch": -2,
-      "pan": -0.18
+      "pan": -0.13
+    },
+    {
+      "source": "footstep-snow/soft",
+      "at": 1.72,
+      "db": -7,
+      "pitch": -3,
+      "pan": -0.13
+    },
+    {
+      "source": "impact-soft-heavy/deep",
+      "at": 1.654,
+      "db": -8,
+      "pitch": -1,
+      "pan": -0.13,
+      "cutoff": 490
+    },
+    {
+      "source": "footstep-snow/crisp",
+      "at": 1.813,
+      "db": -14,
+      "pitch": 2,
+      "pan": -0.13
+    },
+    {
+      "source": "cloth/soft",
+      "at": 2.246,
+      "db": -19,
+      "pitch": 0.3600000000000001,
+      "pan": 0.13
     },
     {
       "source": "footstep-snow/natural",
       "at": 2.32,
-      "db": -2.8,
+      "db": -4,
       "pitch": -1,
-      "pan": 0.18
+      "pan": 0.13
     },
     {
-      "source": "cloth/natural",
-      "at": 0,
-      "db": -13,
-      "pitch": -1,
-      "pan": 0
+      "source": "footstep-snow/soft",
+      "at": 2.405,
+      "db": -9,
+      "pitch": -4,
+      "pan": 0.13
     },
     {
-      "source": "cloth/natural",
-      "at": 0.52,
-      "db": -13,
+      "source": "impact-soft-heavy/deep",
+      "at": 2.334,
+      "db": -10,
       "pitch": -1,
-      "pan": 0
+      "pan": 0.13,
+      "cutoff": 490
     },
     {
-      "source": "cloth/natural",
-      "at": 1.02,
-      "db": -13,
-      "pitch": -1,
-      "pan": 0
-    },
-    {
-      "source": "cloth/natural",
-      "at": 2.19,
-      "db": -13,
-      "pitch": -1,
-      "pan": 0
+      "source": "footstep-snow/crisp",
+      "at": 2.493,
+      "db": -16,
+      "pitch": 2,
+      "pan": 0.13
     }
   ]
 }
