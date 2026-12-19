@@ -1,0 +1,49 @@
+"""Regenerate default previews and the local browser player."""
+
+from pathlib import Path
+import numpy as np
+from scipy.io.wavfile import write
+from better_sound import CAT, SR, render
+
+Path("samples").mkdir(exist_ok=True)
+html = """<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>better-sound / Listening room</title>
+<style>
+body{background:#111416;color:#faf7ee;font:16px system-ui;margin:5vw auto;padding:0 5%;max-width:1040px}
+h1{font-size:clamp(44px,8vw,96px);letter-spacing:-.07em;margin:12px 0}
+header,p,small{color:#afbaba}header,h2,a{font:600 14px monospace;letter-spacing:.08em}
+h2,a{color:#afff96}h2{margin-top:48px;text-transform:uppercase}
+article{display:grid;grid-template-columns:1fr 18% 34% 48px;align-items:center;gap:18px;padding:18px 0;border-top:1px solid #353938}
+strong{font-size:21px}small{display:block;margin-top:5px}
+audio,svg{width:100%}audio{height:38px}svg{fill:#7eb09f}
+article:has(audio.playing) svg{fill:#afff96}
+@media(max-width:760px){article{grid-template-columns:1fr 60px}svg{max-height:40px}}
+</style>
+<header>BS / 01 &nbsp; · &nbsp; SOUND LIBRARY</header>
+<h1>better-sound</h1><p>15 original sounds &nbsp; / &nbsp; 48 kHz stereo &nbsp; / &nbsp; Apache 2.0</p>
+"""
+last = ""
+for i, (key, row) in enumerate(CAT.items(), 1):
+    if last != row[1]:
+        last = row[1]
+        html += f"<h2>{last}</h2>"
+    path = f"samples/{key}.wav"
+    x = render(key)
+    write(path, SR, x)
+    bars = ""
+    for j, chunk in enumerate(np.array_split(x, 60)):
+        h = max(2, round(abs(chunk).max() / 26028 * 40))
+        bars += f'<rect x="{j * 3}" y="{20 - h / 2}" width="2" height="{h}"/>'
+    html += f"""<article><div><strong>{i:02} &nbsp; {key.title()}</strong>
+    <small>{row[3]} · {row[2]}s</small></div><svg viewBox="0 0 180 40">{bars}</svg>
+    <audio controls preload="metadata" aria-label="{key}" src="{path}"></audio>
+    <a download href="{path}">WAV</a></article>"""
+html += """<script>
+const clips = [...document.querySelectorAll('audio')];
+for(const clip of clips){
+ clip.onplay=()=>{for(const other of clips)if(other!==clip)other.pause();clip.classList.add('playing')};
+ clip.onpause=()=>clip.classList.remove('playing');
+}
+</script></html>"""
+Path("index.html").write_text(html)

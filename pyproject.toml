@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "better-sound"
+version = "0.1.0"
+description = "Procedural stereo sound design and prompt-based preset retrieval for MCP"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = ["numpy>=1.26", "scipy>=1.12", "mcp>=1.12,<2"]
+
+[project.scripts]
+better-sound = "better_sound:main"
+better-sound-mcp = "better_sound:serve"
+
+[tool.setuptools.package-data]
+better_sound = ["*.txt", "*.npz"]

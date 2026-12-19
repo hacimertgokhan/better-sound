@@ -1,0 +1,15 @@
+switch|Game|0.22|soft menu click|button select tick|interface tap confirm|short UI toggle|quiet menu tap
+loot|Game|1.35|gold coin pickup|sparkling item collect|treasure reward chime|bright gem ding|collect a coin
+shield|Game|1.9|energy shield activate|sci fi force field|electric barrier pulse|futuristic armor charge|activate force shield
+dash|Game|0.55|fast player dash|quick sword swipe|short air dodge|combat swing wind|quick dash movement
+level|Game|2.8|level up fanfare|victory melody|mission complete arpeggio|achievement success jingle|victory level clear
+impact|Video|3.8|heavy trailer impact|deep cinematic boom|massive bass hit|dramatic low slam|deep trailer hit
+rise|Video|4|tension riser|suspense build up|ascending noise swell|cinematic crescendo|rising tension build
+pass|Video|1.6|stereo transition whoosh|camera fly by|wide air sweep|pan across screen|whoosh for transition
+rewind|Video|2.4|reverse tape stop|glitch rewind|digital stutter edit|broken cassette slowdown|rewind glitch effect
+beacon|Video|3.6|minimal brand logo|clean intro ident|warm signature bells|outro reveal sting|brand intro sound
+kick|Music|0.85|punchy kick drum|electronic bass drum|dance low thump|tight techno kick|bass drum kick
+snare|Music|0.65|crisp snare drum|layered clap|snappy backbeat|bright drum crack|clap snare
+keys|Music|5|electric piano chords|mellow jazz keys|soul harmony|lofi keyboard progression|soft piano harmony
+cloud|Music|8|ambient synth pad|dreamy space texture|floating warm drone|atmospheric chord wash|dreamy ambient pad
+orbit|Music|8|synthwave beat loop|120 bpm groove|pulsing sequencer bassline|four bar electronic rhythm|120 bpm beat
