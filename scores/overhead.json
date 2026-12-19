@@ -1,0 +1,31 @@
+{
+  "seconds": 10,
+  "room": 0.035,
+  "layers": [
+    {
+      "source": "air/propeller",
+      "at": 0,
+      "db": 0,
+      "motion": {
+        "speed_mps": 61,
+        "distance_m": 49,
+        "closest_s": 4.35
+      },
+      "attack": 0.85,
+      "release": 1.2
+    },
+    {
+      "source": "air/propeller",
+      "at": 0,
+      "db": -6,
+      "motion": {
+        "speed_mps": 61,
+        "distance_m": 51,
+        "closest_s": 4.36
+      },
+      "pitch": 0.35,
+      "attack": 0.85,
+      "release": 1.2
+    }
+  ]
+}

@@ -35,9 +35,50 @@ async def smoke():
             )
             assert not result.isError, result
             assert read(result.content[0].text)[1].shape == (57600, 2)
+            result = await client.call_tool(
+                "compose",
+                {
+                    "seconds": 2,
+                    "layers": [
+                        {
+                            "source": "traffic/motor",
+                            "motion": {
+                                "speed_mps": 20,
+                                "distance_m": 4,
+                                "closest_s": 1,
+                            },
+                        }
+                    ],
+                },
+            )
+            assert not result.isError, result
+            assert read(result.content[0].text)[1].shape == (96000, 2)
+
+
+def check_motion():
+    from better_sound.motion import travel, Motion
+
+    t = np.arange(3 * SR) / SR
+    x = np.column_stack([np.sin(2 * np.pi * 1000 * t)] * 2)
+
+    def moving(speed, d):
+        return travel(x, Motion(speed_mps=speed, distance_m=d, closest_s=1.5))
+
+    y = moving(30, 4)
+    np.testing.assert_allclose(y, moving(-30, 4)[:, ::-1], atol=1e-9)
+    assert np.std(moving(0, 8)) < 0.55 * np.std(moving(0, 4))
+    a, b = y[SR // 2 : SR], y[2 * SR : 5 * SR // 2]
+    assert a[:, 0].std() > a[:, 1].std() and b[:, 0].std() < b[:, 1].std()
+
+    def peak(z):
+        return np.argmax(abs(np.fft.rfft(z.mean(1) * np.hanning(len(z))))) * SR / len(z)
+
+    assert 1080 < peak(a) < 1110 and 906 < peak(b) < 935
+    print("Motion check", peak(a), peak(b), "Hz")
 
 
 if __name__ == "__main__":
+    check_motion()
     asyncio.run(smoke())
     for key, row in CAT.items():
         rate, audio = read(f"samples/{key}.wav")

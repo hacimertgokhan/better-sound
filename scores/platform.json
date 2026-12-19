@@ -1,0 +1,104 @@
+{
+  "seconds": 10,
+  "room": 0.22,
+  "layers": [
+    {
+      "source": "rail/whistle",
+      "at": 0.32,
+      "db": 5,
+      "motion": {
+        "speed_mps": -25,
+        "distance_m": 9,
+        "closest_s": 3.05
+      },
+      "length": 1.22,
+      "attack": 0.085,
+      "release": 0.14
+    },
+    {
+      "source": "rail/whistle",
+      "at": 1.87,
+      "db": 3,
+      "motion": {
+        "speed_mps": -25,
+        "distance_m": 9,
+        "closest_s": 1.5
+      },
+      "length": 0.64,
+      "attack": 0.055,
+      "release": 0.15
+    },
+    {
+      "source": "rail/wheels",
+      "at": 0.0,
+      "db": 0,
+      "motion": {
+        "speed_mps": -25,
+        "distance_m": 9,
+        "closest_s": 3.37
+      },
+      "attack": 0.4,
+      "release": 0.72
+    },
+    {
+      "source": "rail/wheels",
+      "at": 0.067,
+      "db": 0,
+      "motion": {
+        "speed_mps": -25,
+        "distance_m": 9,
+        "closest_s": 4.1
+      },
+      "attack": 0.4,
+      "release": 0.72
+    },
+    {
+      "source": "rail/wheels",
+      "at": 0.134,
+      "db": 0,
+      "motion": {
+        "speed_mps": -25,
+        "distance_m": 9,
+        "closest_s": 4.83
+      },
+      "attack": 0.4,
+      "release": 0.72
+    },
+    {
+      "source": "rail/wheels",
+      "at": 0.201,
+      "db": 0,
+      "motion": {
+        "speed_mps": -25,
+        "distance_m": 9,
+        "closest_s": 5.56
+      },
+      "attack": 0.4,
+      "release": 0.72
+    },
+    {
+      "source": "rail/wheels",
+      "at": 0.268,
+      "db": 0,
+      "motion": {
+        "speed_mps": -25,
+        "distance_m": 9,
+        "closest_s": 6.29
+      },
+      "attack": 0.4,
+      "release": 0.72
+    },
+    {
+      "source": "rail/wheels",
+      "at": 0.335,
+      "db": 0,
+      "motion": {
+        "speed_mps": -25,
+        "distance_m": 9,
+        "closest_s": 7.02
+      },
+      "attack": 0.4,
+      "release": 0.72
+    }
+  ]
+}

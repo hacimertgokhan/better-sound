@@ -19,18 +19,18 @@ Use **Codex, Claude Code or OpenCode** to turn a brief into an editable timeline
 
 | Source library | Layer editor | Output |
 | --- | --- | --- |
-| 154 learned sound families × 12 styles, 15 synth recipes and two weather generators | Up to 96 events with timing, pitch, gain, pan, filtering, envelopes and reverse playback | 48 kHz stereo PCM WAV, 16-bit, up to 30 seconds per render |
+| 154 learned sound families × 12 styles, 15 synth recipes, weather and five transport generators | Up to 96 events with timing, pitch, gain, pan, filtering, envelopes and reverse playback | 48 kHz stereo PCM WAV, 16-bit, up to 30 seconds per render |
 
 ## Install
 
 With [uv](https://docs.astral.sh/uv/) installed, run these commands in your terminal. Restart your agent after installation.
 
 ```sh
-uv tool install --python 3.12 https://github.com/hacimertgokhan/better-sound/releases/download/v0.4.0/better_sound-0.4.0-py3-none-any.whl
+uv tool install --python 3.12 https://github.com/hacimertgokhan/better-sound/releases/download/v0.5.0/better_sound-0.5.0-py3-none-any.whl
 better-sound --install-skill all
 ```
 
-Prefer a single client? Replace `all` with `codex`, `claude` or `opencode`. Existing skill folders are preserved. The shared install uses the Codex and Claude locations, which OpenCode also discovers.
+Prefer a single client? Replace `all` with `codex`, `claude` or `opencode`. The installer updates unchanged v0.3 and v0.4 skill instructions and skips customized copies. The shared install uses the Codex and Claude locations, which OpenCode also discovers.
 
 | Client | Start a request | Single-client skill location |
 | --- | --- | --- |
@@ -59,6 +59,18 @@ The CLI prints a new local path. Set `BETTER_SOUND_DIR` to choose an output dire
 
 [Layer parameters](better_sound/skill/SKILL.md) · [Editable scores](scores/) · [How synthesis works](TRAINING.md)
 
+### Direct a moving source
+
+Ask for a vehicle to pass from left to right at 21 m/s, four metres away, crossing at 3.2 seconds. The agent can use this layer in a score of eight seconds.
+
+```json
+{"source":"traffic/motor","motion":{"speed_mps":21,"distance_m":4,"closest_s":3.2}}
+```
+
+Negative speed reverses travel. The closest time is relative to the layer start. Moving layers use a mono emitter, relative propagation delay, Doppler shift, distance attenuation and approximate interaural timing and filtering. Final peak normalization preserves relative levels inside a mix. Allow a lead-in for distant sources. This is a straight path in stereo, with no elevation or obstruction model.
+
+Try [passing traffic](scores/asphalt.json), [a train at a station](scores/platform.json) or [twin propellers](scores/overhead.json). All three scores synthesize audio locally.
+
 ## MCP
 
 The skill can use the CLI directly. For native tool calls, launch `better-sound-mcp` over stdio. Use an absolute executable path if your client has a different PATH.
@@ -86,7 +98,7 @@ The [GitHub container package](https://github.com/hacimertgokhan/better-sound/pk
 
 ```sh
 mkdir -p renders
-docker run --rm -i --user "$(id -u):$(id -g)" -v "$PWD/renders:/audio" ghcr.io/hacimertgokhan/better-sound:v0.4.0
+docker run --rm -i --user "$(id -u):$(id -g)" -v "$PWD/renders:/audio" ghcr.io/hacimertgokhan/better-sound:v0.5.0
 ```
 
 ## Contribute

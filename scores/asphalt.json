@@ -1,0 +1,61 @@
+{
+  "seconds": 9,
+  "room": 0.1,
+  "layers": [
+    {
+      "source": "weather/rain",
+      "db": -28,
+      "cutoff": 3400,
+      "release": 0.55
+    },
+    {
+      "source": "traffic/road",
+      "at": 0,
+      "db": 4,
+      "motion": {
+        "speed_mps": 21,
+        "distance_m": 4,
+        "closest_s": 3.24
+      },
+      "attack": 0.5,
+      "release": 0.8
+    },
+    {
+      "source": "traffic/motor",
+      "at": 0,
+      "db": 0,
+      "motion": {
+        "speed_mps": 21,
+        "distance_m": 4,
+        "closest_s": 3.19
+      },
+      "attack": 0.5,
+      "release": 0.8
+    },
+    {
+      "source": "traffic/road",
+      "at": 0,
+      "db": 2,
+      "motion": {
+        "speed_mps": -14,
+        "distance_m": 8,
+        "closest_s": 6.18
+      },
+      "attack": 0.5,
+      "release": 0.8
+    },
+    {
+      "source": "traffic/motor",
+      "at": 0,
+      "db": 0,
+      "motion": {
+        "speed_mps": -14,
+        "distance_m": 8,
+        "closest_s": 6.26
+      },
+      "pitch": -3,
+      "attack": 0.5,
+      "release": 0.8
+    }
+  ]
+}

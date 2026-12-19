@@ -20,8 +20,8 @@ audio,svg{width:100%}audio{height:38px}svg{fill:#7eb09f}
 article:has(audio.playing) svg{fill:#afff96}
 @media(max-width:760px){article{grid-template-columns:1fr 60px}svg{max-height:40px}}
 </style>
-<header>BS / 04 &nbsp; · &nbsp; SOUND LIBRARY</header>
-<h1>Better Sound</h1><p>7 layered cues + 15 synth previews &nbsp; / &nbsp; 48 kHz stereo &nbsp; / &nbsp; Apache 2.0</p>
+<header>BS / 05 &nbsp; · &nbsp; SOUND LIBRARY</header>
+<h1>Better Sound</h1><p>10 layered cues + 15 synth previews &nbsp; / &nbsp; 48 kHz stereo &nbsp; / &nbsp; Apache 2.0</p>
 """
 last = ""
 import json
@@ -30,18 +30,26 @@ from better_sound.studio import mix, Layer
 scores = {
     p.stem: json.loads(p.read_text()) for p in sorted(Path("scores").glob("*.json"))
 }
-titles = [
-    "96 BPM groove",
-    "Cinematic reveal",
-    "Snow footsteps",
-    "Energy blast",
-    "Treasure discovery",
-    "Heavy door",
-    "Rain against glass and rolling thunder",
-]
+titles = {
+    "asphalt": "Passing cars on wet pavement",
+    "platform": "Train passing a station",
+    "overhead": "Twin propellers overhead",
+    "afterglow": "96 BPM groove",
+    "eclipse": "Cinematic reveal",
+    "frost": "Snow footsteps",
+    "plasma": "Energy blast",
+    "relic": "Treasure discovery",
+    "vault": "Heavy door",
+    "window": "Rain against glass and rolling thunder",
+}
 rows = {
-    k: [k, "Layered cues", v["seconds"], title]
-    for (k, v), title in zip(scores.items(), titles)
+    k: [
+        k,
+        "Motion" if k in ("asphalt", "platform", "overhead") else "Layered cues",
+        scores[k]["seconds"],
+        title,
+    ]
+    for k, title in titles.items()
 }
 for i, (key, row) in enumerate((rows | CAT).items(), 1):
     if last != row[1]:

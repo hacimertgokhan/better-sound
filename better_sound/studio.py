@@ -1,6 +1,7 @@
 """Layered Foley and synthesis with a reproducible event timeline."""
 
 import re
+from .motion import Motion, SOUNDS, transport, travel
 from .space import reflect, weather
 from pathlib import Path
 import numpy as np
@@ -14,6 +15,7 @@ ROOT = Path(__file__).parent
 
 SOURCES = {
     **BANK,
+    **{k: 10 for k in SOUNDS},
     "weather/rain": 10,
     "weather/thunder": 10,
     **{k: float(v[2]) for k, v in CAT.items()},
@@ -25,7 +27,7 @@ def browse(query: str = "", limit: int = 15, offset: int = 0) -> list[dict]:
     terms = re.findall("[a-z0-9]+", query.lower())
 
     def label(k):
-        return (k + " " + (CAT[k][3] if k in CAT else "")).lower()
+        return (k + " " + (CAT[k][3] if k in CAT else SOUNDS.get(k, ""))).lower()
 
     keys = [k for k in SOURCES if all(w in label(k) for w in terms)]
     keys.sort(
@@ -48,6 +50,7 @@ class Layer(BaseModel):
     db: float = Field(0, ge=-60, le=12)
     pitch: float = Field(0, ge=-24, le=24)
     pan: float = Field(0, ge=-1, le=1)
+    motion: Motion | None = None
     reverse: bool = False
     cutoff: float = Field(20000, ge=80, le=20000)
     length: float | None = Field(None, gt=0.005, le=30)
@@ -64,7 +67,9 @@ def mix(layers, seconds, room, seed):
         start = round(l.at * SR)
         if start >= len(out):
             raise ValueError(f"Layer {i} starts beyond the end")
-        if l.source in ("weather/rain", "weather/thunder"):
+        if l.source in SOUNDS:
+            x, rate = transport(l.source, SR * 10, seed + i), SR
+        elif l.source in ("weather/rain", "weather/thunder"):
             x, rate = weather(l.source, seed + i), SR
         elif l.source in BANK:
             x, rate = synth(l.source, seed + i), SR
@@ -84,6 +89,21 @@ def mix(layers, seconds, room, seed):
         t = np.arange(len(x)) / SR
         fade = np.minimum(1, np.minimum(t / max(l.attack, 1 / SR), t[::-1] / l.release))
         balance = np.sqrt([1 - l.pan, 1 + l.pan])
+        if l.motion is not None:
+            # Normalise before positioning, preserving distance between sources.
+            y = travel(
+                x
+                * np.minimum(1, t / max(l.attack, 1 / SR))[:, None]
+                / max(abs(x).max(), 1e-8),
+                l.motion,
+            )
+            out[start : start + len(x)] += (
+                y
+                * np.minimum(1, t[::-1] / l.release)[:, None]
+                * balance
+                * 10 ** (l.db / 20)
+            )
+            continue
         out[start : start + len(x)] += (
             x * fade[:, None] * balance * 10 ** (l.db / 20) / max(abs(x).max(), 1e-8)
         )

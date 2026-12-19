@@ -88,11 +88,12 @@ def main():
 def compose(
     layers: list[Layer], seconds: float, room: float = 0.18, seed: int = 42
 ) -> str:
-    """Mix 1–96 events to stereo WAV (0.05–30 seconds). Use browse IDs, at in seconds, db relative, pitch in semitones, pan ±1, cutoff Hz, room 0–1. Returns local path."""
+    """Mix 1–96 events to stereo WAV (0.05–30 seconds). Use browse IDs, at in seconds, db relative, pitch in semitones, pan ±1, cutoff Hz, room 0–1. Optional motion uses speed_mps, distance_m and closest_s. Returns local path."""
     return save("mix", mix(layers, seconds, room, seed))
 
 
 def install_skill(client):
+    import hashlib
     import shutil
     from importlib.resources import files
 
@@ -104,7 +105,23 @@ def install_skill(client):
     for key in ["codex", "claude"] if client == "all" else [client]:
         dest = Path.home() / roots[key] / "better-sound"
         if dest.exists():
-            print("Already present, skipped:", dest)
+            entry = dest / "SKILL.md"
+            prior = {
+                "5822ce6ca57af1456174e1360baa17f90b6fc3fc98eab16301472dc73a3eb4ab",
+                "279ad3c6f82a60abf56182386bc09754b39b85b50374ad2db0f0cff0e141be89",
+            }
+            if (
+                entry.is_file()
+                and not dest.is_symlink()
+                and not entry.is_symlink()
+                and hashlib.sha256(entry.read_bytes()).hexdigest() in prior
+            ):
+                shutil.copyfile(
+                    str(files("better_sound") / "skill" / "SKILL.md"), entry
+                )
+                print("Updated:", entry)
+            else:
+                print("Already present, skipped:", dest)
             continue
         shutil.copytree(str(files("better_sound") / "skill"), dest)
         print("Installed:", dest)
