@@ -1,6 +1,6 @@
 <div align="center">
 
-![better-sound](brand/banner.svg)
+![Better Sound](brand/banner.svg)
 
 **Describe a sound. Direct the mix. Render a WAV.**
 
