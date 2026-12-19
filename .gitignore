@@ -4,3 +4,4 @@ build/
 *.egg-info/
 .DS_Store
 renders/
+better_sound/audio/

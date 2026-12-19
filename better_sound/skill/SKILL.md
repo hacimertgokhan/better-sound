@@ -1,0 +1,26 @@
+---
+name: better-sound
+description: Create and revise local stereo WAV effects, game Foley, video transitions, short music cues and layered soundscapes from natural language in any language. Use for sound design and timed audio rendering, including Turkish requests such as ses efekti üret. Excludes voice cloning and full song generation.
+---
+
+# Better Sound
+
+Interpret the brief in the user's language. Translate source concepts to short English keywords. Identify the event, material, timing, perspective, mood and constraints. Preserve explicit timing. Choose sensible defaults for missing details and report them briefly.
+
+Use the better-sound MCP tools if available. Otherwise use the installed better-sound CLI. If neither exists, point to https://github.com/hacimertgokhan/better-sound#install and provide an editable score when possible.
+
+- Discover real IDs through browse or `better-sound --browse "footstep snow"`. Search one concept at a time. Try singular forms and fewer words if needed. search is only for the 15 synth presets.
+- Arrange 1–96 layers. For a heavy door, try a latch, a quiet creak, a wood impact and a lower, delayed body. For steps, alternate takes, vary pitch slightly and pan subtly. For a distant event reduce cutoff and raise room. For music schedule beats at 60/BPM seconds. Avoid a clipped tail unless requested.
+- Call compose with the score or write JSON in the project and run `better-sound --compose cue.json`. The CLI prints a new file path. Set BETTER_SOUND_DIR to the desired destination. Keep the score to revise the same cue.
+- Confirm the output exists and its duration matches. Return a playable file link and the score. If an exact source is missing, describe any approximation. Never claim you listened if you only inspected metadata.
+
+Example score for a snow step with clothing movement
+
+```json
+{"seconds":1.2,"room":0.12,"seed":7,"layers":[
+  {"source":"cloth/soft","db":-13,"pan":-0.2},
+  {"source":"footstep-snow/natural","at":0.08,"pitch":-2}
+]}
+```
+
+Seconds range from 0.05 to 30. Room is 0–1. Seed is a nonnegative integer. Each layer accepts source, at (seconds), db (relative −60 to +12), pitch (±24 semitones, changes playback duration), pan (−1 left to +1 right), reverse (boolean), cutoff (80–20000 Hz), length (optional trim), attack and release (seconds). Output is peak normalized. For longer scenes render sections and assemble in the user's editor.

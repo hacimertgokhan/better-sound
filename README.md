@@ -1,66 +1,98 @@
-# better-sound
+<div align="center">
 
-Design stereo game effects, video transitions and musical cues from English prompts. A small trained classifier retrieves recipes. A procedural synthesizer renders them offline, with no samples, API keys or hosted inference.
+![better-sound](brand/banner.svg)
 
-**Listen** · Clone or download the repository and open [index.html](index.html) locally. The player shows actual waveform peaks and pauses the previous sound when you start another. Start with low playback volume.
+**Describe a sound. Direct the mix. Render a WAV.**
 
-| Game | Video | Music |
+[![Release](https://img.shields.io/github/v/release/hacimertgokhan/better-sound?style=flat-square&color=87e3ac)](https://github.com/hacimertgokhan/better-sound/releases/latest)
+[![Tests](https://github.com/hacimertgokhan/better-sound/actions/workflows/package.yml/badge.svg)](https://github.com/hacimertgokhan/better-sound/actions/workflows/package.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square)](pyproject.toml)
+[![Code](https://img.shields.io/badge/Code-Apache%202.0-87e3ac?style=flat-square)](LICENSE)
+
+[Install](#install) · [Create](#create) · [MCP](#mcp) · [Releases](https://github.com/hacimertgokhan/better-sound/releases) · [Packages](https://github.com/hacimertgokhan/better-sound/pkgs/container/better-sound) · [Contribute](#contribute)
+
+</div>
+
+> “Make a three-second ice spell. Start with a quiet glass shimmer, sweep from left to right, then land a deep hit at 1.8 seconds. Keep the tail short.”
+
+Use **Codex, Claude Code or OpenCode** to turn a brief into an editable timeline. Ask for another take, move one hit, or change the perspective while keeping the rest of the mix intact.
+
+| Source library | Layer editor | Output |
 | --- | --- | --- |
-| [Switch](samples/switch.wav) · UI tap | [Impact](samples/impact.wav) · trailer hit | [Kick](samples/kick.wav) · bass drum |
-| [Loot](samples/loot.wav) · pickup | [Rise](samples/rise.wav) · build | [Snare](samples/snare.wav) · layered clap |
-| [Shield](samples/shield.wav) · force field | [Pass](samples/pass.wav) · stereo whoosh | [Keys](samples/keys.wav) · electric piano |
-| [Dash](samples/dash.wav) · movement | [Rewind](samples/rewind.wav) · tape glitch | [Cloud](samples/cloud.wav) · ambient pad |
-| [Level](samples/level.wav) · victory | [Beacon](samples/beacon.wav) · logo | [Orbit](samples/orbit.wav) · four bars at 120 BPM |
+| 154 learned sound families × 12 styles, plus 15 synth recipes | Up to 96 events with timing, pitch, gain, pan, filtering, envelopes and reverse playback | 48 kHz stereo PCM WAV, 16-bit, up to 30 seconds per render |
 
-## Quick start
+## Install
 
-Use Python 3.11 or later. These commands assume a POSIX shell.
+With [uv](https://docs.astral.sh/uv/) installed, run these commands in your terminal. Restart your agent after installation.
 
 ```sh
-git clone https://github.com/hacimertgokhan/better-sound.git
-cd better-sound
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-better-sound --search "sparkling coin pickup"
-better-sound loot --semitones 3 --speed 1.2 --wet 0.10
+uv tool install --python 3.12 https://github.com/hacimertgokhan/better-sound/releases/download/v0.3.0/better_sound-0.3.0-py3-none-any.whl
+better-sound --install-skill all
 ```
 
-Run `better-sound` to list IDs. Files go to `./renders` or the folder in `BETTER_SOUND_DIR`. Each call writes a new 48 kHz, 16-bit stereo PCM WAV. Peaks are normalized to about −2 dBFS. Match perceived loudness in your mix.
+Prefer a single client? Replace `all` with `codex`, `claude` or `opencode`. Existing skill folders are preserved. The shared install uses the Codex and Claude locations, which OpenCode also discovers.
 
-## MCP over stdio
+| Client | Start a request | Single-client skill location |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `$better-sound` followed by your brief | `~/.agents/skills/better-sound` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `/better-sound` followed by your brief | `~/.claude/skills/better-sound` |
+| [OpenCode](https://opencode.ai/docs/skills/) | Ask it to use the `better-sound` skill | `~/.config/opencode/skills/better-sound` |
 
-Replace the absolute paths below in your local MCP client configuration. On Windows use the executable in .venv/Scripts.
+## Create
+
+Give your agent a material, movement, duration and sync point. Use your own language. Ask it to save the JSON score alongside the WAV so you can refine the same arrangement.
+
+**Working without an agent?** Find a source with `better-sound --browse "footstep snow"`. Save this as `cue.json` and run `better-sound --compose cue.json`.
 
 ```json
 {
-  "mcpServers": {
-    "better-sound": {
-      "command": "/absolute/path/better-sound/.venv/bin/better-sound-mcp",
-      "env": {"BETTER_SOUND_DIR": "/absolute/path/to/audio"}
-    }
-  }
+  "seconds": 1.2,
+  "room": 0.12,
+  "layers": [
+    {"source": "cloth/soft", "db": -13, "pan": -0.2},
+    {"source": "footstep-snow/natural", "at": 0.08, "pitch": -2}
+  ]
 }
 ```
 
-1. Call `search` with an English `prompt` for up to three matches. An empty string lists the catalog.
-2. Call `generate` with the chosen `preset` ID. The result is a path on the server machine. The client needs access to that filesystem.
-3. For a short game cue, audition a dry version before adding reflections. For a scene cut, align the loudest part of Pass with the cut. Keep Orbit at speed 1 for 120 BPM.
+The CLI prints a new local path. Set `BETTER_SOUND_DIR` to choose an output directory. Each export peaks near −2 dBFS. Match perceived loudness in your final mix.
 
-Pitch shift (−12 to +12 semitones) affects tonal layers. Speed (0.5–2) changes timing. Wet (0–1) adds stereo reflections except on Orbit. Seed (nonnegative integer) controls noise, detuning and reflections where present. Defaults are 0, 1, 0.16 and 42 respectively.
+[Layer parameters](better_sound/skill/SKILL.md) · [Editable scores](scores/) · [How synthesis works](TRAINING.md)
 
-## Training and development
+## MCP
 
-```sh
-python -m better_sound.train
-python build_gallery.py
-python test_sound.py
+The skill can use the CLI directly. For native tool calls, launch `better-sound-mcp` over stdio. Use an absolute executable path if your client has a different PATH.
+
+```json
+{"mcpServers":{"better-sound":{"command":"better-sound-mcp","args":[]}}}
 ```
 
-The final phrase in each [catalog row](better_sound/catalog.txt) is reserved for evaluation. The preceding four phrases train a ridge classifier on normalized word and character trigram features. The bundled model scored 15/15 top-1 on these closely related prompts. This is a small sanity check. Unfamiliar wording can produce irrelevant matches or no result. The classifier only selects existing recipes. Audio comes from [DSP code](better_sound/engine.py), with no neural audio model or external training corpus.
+For OpenCode use `{"mcp":{"better-sound":{"type":"local","command":["better-sound-mcp"]}}}`. For Codex run `codex mcp add better-sound -- better-sound-mcp`.
 
-To add a sound, add a unique ID, category, duration and five phrases to the catalog, implement its layers in render(), then run all three commands above. Review changes on headphones, speakers and in mono before release.
+| Tool | Purpose |
+| --- | --- |
+| `browse` | Find source IDs using English keywords, limit and offset |
+| `compose` | Mix a timed score to a new local WAV |
+| `search` | Rank synth presets using a small trained English classifier |
+| `generate` | Render one synth preset with pitch, speed, seed and room controls |
+
+Rendering runs locally without an API key. Your agent handles language interpretation and may require its own network connection. The engine generates fresh waveforms from aggregate acoustic parameters, noise and oscillators. No training recordings ship with the package. It cannot clone voices or guarantee an exact recording of an absent source.
+
+## Releases and packages
+
+[Download the latest release](https://github.com/hacimertgokhan/better-sound/releases/latest) for the Python wheel, source distribution, skill ZIP and SHA-256 checksums. For a complete local listening room, extract the repository ZIP and open `index.html`.
+
+The [GitHub container package](https://github.com/hacimertgokhan/better-sound/pkgs/container/better-sound) runs the MCP server. Mount a writable directory to retrieve renders. Paths returned inside Docker start with `/audio`.
+
+```sh
+mkdir -p renders
+docker run --rm -i --user "$(id -u):$(id -g)" -v "$PWD/renders:/audio" ghcr.io/hacimertgokhan/better-sound:v0.3.0
+```
+
+## Contribute
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, audio provenance and testing. [Open an issue](https://github.com/hacimertgokhan/better-sound/issues) with a brief, score and expected behavior.
 
 ## License
 
-[Apache-2.0](LICENSE) covers the code, catalog, model and included original WAV previews.
+The code, trained profiles and generated previews are released under [Apache-2.0](LICENSE). See the [training notes](TRAINING.md) for model limitations and training data provenance.

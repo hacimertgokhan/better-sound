@@ -1,0 +1,242 @@
+{
+  "seconds": 8,
+  "room": 0.13,
+  "layers": [
+    {
+      "source": "cloud",
+      "at": 0,
+      "db": -8,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "keys",
+      "at": 0,
+      "db": -4,
+      "pitch": -3,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 0.0,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 0.625,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 1.25,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 1.875,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 2.5,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 3.125,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 3.75,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 4.375,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 5.0,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 5.625,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 6.25,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "kick",
+      "at": 6.875,
+      "db": -5,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "snare",
+      "at": 0.625,
+      "db": -10,
+      "pitch": -2,
+      "pan": 0.1
+    },
+    {
+      "source": "snare",
+      "at": 1.875,
+      "db": -10,
+      "pitch": -2,
+      "pan": 0.1
+    },
+    {
+      "source": "snare",
+      "at": 3.125,
+      "db": -10,
+      "pitch": -2,
+      "pan": 0.1
+    },
+    {
+      "source": "snare",
+      "at": 4.375,
+      "db": -10,
+      "pitch": -2,
+      "pan": 0.1
+    },
+    {
+      "source": "snare",
+      "at": 5.625,
+      "db": -10,
+      "pitch": -2,
+      "pan": 0.1
+    },
+    {
+      "source": "snare",
+      "at": 6.875,
+      "db": -10,
+      "pitch": -2,
+      "pan": 0.1
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 0.3125,
+      "db": -16,
+      "pitch": 8,
+      "pan": 0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 0.9375,
+      "db": -16,
+      "pitch": 8,
+      "pan": -0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 1.5625,
+      "db": -16,
+      "pitch": 8,
+      "pan": 0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 2.1875,
+      "db": -16,
+      "pitch": 8,
+      "pan": -0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 2.8125,
+      "db": -16,
+      "pitch": 8,
+      "pan": 0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 3.4375,
+      "db": -16,
+      "pitch": 8,
+      "pan": -0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 4.0625,
+      "db": -16,
+      "pitch": 8,
+      "pan": 0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 4.6875,
+      "db": -16,
+      "pitch": 8,
+      "pan": -0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 5.3125,
+      "db": -16,
+      "pitch": 8,
+      "pan": 0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 5.9375,
+      "db": -16,
+      "pitch": 8,
+      "pan": -0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 6.5625,
+      "db": -16,
+      "pitch": 8,
+      "pan": 0.4,
+      "length": 0.11
+    },
+    {
+      "source": "metal-small/natural",
+      "at": 7.1875,
+      "db": -16,
+      "pitch": 8,
+      "pan": -0.4,
+      "length": 0.11
+    }
+  ]
+}

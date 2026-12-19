@@ -1,4 +1,6 @@
 import argparse
+import json
+from .studio import Layer, browse, mix
 import os
 import tempfile
 from pathlib import Path
@@ -26,6 +28,10 @@ def generate(
     if preset not in CAT:
         raise ValueError("Call search for valid preset IDs")
     audio = render(preset, seed, semitones, speed, wet)
+    return save(preset, audio)
+
+
+def save(preset, audio):
     folder = Path(os.getenv("BETTER_SOUND_DIR", "renders")).expanduser().resolve()
     folder.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
@@ -41,6 +47,8 @@ def serve():
     app = FastMCP("better-sound")
     app.tool()(search)
     app.tool()(generate)
+    app.tool()(browse)
+    app.tool()(compose)
     app.run(transport="stdio")
 
 
@@ -52,10 +60,51 @@ def main():
     parser.add_argument("--semitones", type=float, default=0)
     parser.add_argument("--speed", type=float, default=1)
     parser.add_argument("--wet", type=float, default=0.16)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--browse")
+    group.add_argument("--compose", type=Path)
+    group.add_argument(
+        "--install-skill", choices=["all", "claude", "codex", "opencode"]
+    )
     args = vars(parser.parse_args())
+    if client := args.pop("install_skill"):
+        return install_skill(client)
+    if (query := args.pop("browse")) is not None:
+        print(json.dumps(browse(query), indent=2))
+        return
+    if path := args.pop("compose"):
+        spec = json.loads(path.read_text(encoding="utf-8"))
+        events = [Layer(**x) for x in spec.pop("layers")]
+        print(compose(events, **spec))
+        return
     prompt = args.pop("search")
     if args["preset"]:
         print(generate(**args))
     else:
         for row in search(prompt):
             print(row)
+
+
+def compose(
+    layers: list[Layer], seconds: float, room: float = 0.18, seed: int = 42
+) -> str:
+    """Mix 1–96 events to stereo WAV (0.05–30 seconds). Use browse IDs, at in seconds, db relative, pitch in semitones, pan ±1, cutoff Hz, room 0–1. Returns local path."""
+    return save("mix", mix(layers, seconds, room, seed))
+
+
+def install_skill(client):
+    import shutil
+    from importlib.resources import files
+
+    roots = {
+        "codex": ".agents/skills",
+        "claude": ".claude/skills",
+        "opencode": ".config/opencode/skills",
+    }
+    for key in ["codex", "claude"] if client == "all" else [client]:
+        dest = Path.home() / roots[key] / "better-sound"
+        if dest.exists():
+            print("Already present, skipped:", dest)
+            continue
+        shutil.copytree(str(files("better_sound") / "skill"), dest)
+        print("Installed:", dest)

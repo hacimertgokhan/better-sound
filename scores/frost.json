@@ -1,0 +1,69 @@
+{
+  "seconds": 3.6,
+  "room": 0.11,
+  "layers": [
+    {
+      "source": "footstep-snow/natural",
+      "at": 0.08,
+      "db": 0.0,
+      "pitch": -2,
+      "pan": 0.18
+    },
+    {
+      "source": "footstep-snow/natural",
+      "at": 0.62,
+      "db": -0.7,
+      "pitch": -1,
+      "pan": -0.18
+    },
+    {
+      "source": "footstep-snow/natural",
+      "at": 1.12,
+      "db": -1.4,
+      "pitch": 0,
+      "pan": 0.18
+    },
+    {
+      "source": "footstep-snow/natural",
+      "at": 1.64,
+      "db": -2.0999999999999996,
+      "pitch": -2,
+      "pan": -0.18
+    },
+    {
+      "source": "footstep-snow/natural",
+      "at": 2.32,
+      "db": -2.8,
+      "pitch": -1,
+      "pan": 0.18
+    },
+    {
+      "source": "cloth/natural",
+      "at": 0,
+      "db": -13,
+      "pitch": -1,
+      "pan": 0
+    },
+    {
+      "source": "cloth/natural",
+      "at": 0.52,
+      "db": -13,
+      "pitch": -1,
+      "pan": 0
+    },
+    {
+      "source": "cloth/natural",
+      "at": 1.02,
+      "db": -13,
+      "pitch": -1,
+      "pan": 0
+    },
+    {
+      "source": "cloth/natural",
+      "at": 2.19,
+      "db": -13,
+      "pitch": -1,
+      "pan": 0
+    }
+  ]
+}

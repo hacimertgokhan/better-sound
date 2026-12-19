@@ -1,0 +1,41 @@
+{
+  "seconds": 2.8,
+  "room": 0.29,
+  "layers": [
+    {
+      "source": "force-field/natural",
+      "at": 0,
+      "db": -7,
+      "pitch": 5,
+      "pan": -0.4
+    },
+    {
+      "source": "dash",
+      "at": 0.22,
+      "db": -10,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "laser-large/natural",
+      "at": 0.4,
+      "db": 0,
+      "pitch": -3,
+      "pan": 0.22
+    },
+    {
+      "source": "explosion-crunch/natural",
+      "at": 0.78,
+      "db": -3,
+      "pitch": -4,
+      "pan": 0.55
+    },
+    {
+      "source": "impact",
+      "at": 0.79,
+      "db": -8,
+      "pitch": 4,
+      "pan": 0
+    }
+  ]
+}

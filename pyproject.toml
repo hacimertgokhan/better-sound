@@ -1,13 +1,13 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "better-sound"
-version = "0.1.0"
-description = "Procedural stereo sound design and prompt-based preset retrieval for MCP"
+version = "0.3.0"
+description = "Offline layered sound design with Foley, synthesis, MCP and agent skills"
 requires-python = ">=3.11"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
 dependencies = ["numpy>=1.26", "scipy>=1.12", "mcp>=1.12,<2"]
 
 [project.scripts]
@@ -15,4 +15,14 @@ better-sound = "better_sound:main"
 better-sound-mcp = "better_sound:serve"
 
 [tool.setuptools.package-data]
-better_sound = ["*.txt", "*.npz"]
+better_sound = ["*.txt", "*.npz", "*.json", "skill/*", "skill/agents/*"]
+
+[tool.setuptools]
+packages = ["better_sound"]
+
+[project.urls]
+Repository = "https://github.com/hacimertgokhan/better-sound"
+Issues = "https://github.com/hacimertgokhan/better-sound/issues"
+
+[project.optional-dependencies]
+training = ["soundfile>=0.13"]

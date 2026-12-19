@@ -1,0 +1,4 @@
+interface:
+  display_name: "Better Sound"
+  short_description: "Design layered game, film and music cues from a brief"
+  default_prompt: "Use $better-sound to design and render a stereo sound effect from my description."

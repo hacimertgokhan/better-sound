@@ -1,0 +1,41 @@
+{
+  "seconds": 3.5,
+  "room": 0.42,
+  "layers": [
+    {
+      "source": "metal-small/natural",
+      "at": 0,
+      "db": 0,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "creak/natural",
+      "at": 0.19,
+      "db": -6,
+      "pitch": -6,
+      "pan": -0.25
+    },
+    {
+      "source": "door-close/natural",
+      "at": 1,
+      "db": -4,
+      "pitch": -5,
+      "pan": 0
+    },
+    {
+      "source": "impact-metal-heavy/natural",
+      "at": 1.16,
+      "db": 0,
+      "pitch": -8,
+      "pan": 0
+    },
+    {
+      "source": "impact",
+      "at": 1.17,
+      "db": -6,
+      "pitch": 1,
+      "pan": 0
+    }
+  ]
+}

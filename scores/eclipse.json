@@ -1,0 +1,42 @@
+{
+  "seconds": 5.5,
+  "room": 0.4,
+  "layers": [
+    {
+      "source": "space-engine-low/natural",
+      "at": 0,
+      "db": -8,
+      "pitch": -5,
+      "pan": 0,
+      "attack": 0.3
+    },
+    {
+      "source": "rise",
+      "at": 0,
+      "db": -5,
+      "pitch": 5,
+      "pan": 0
+    },
+    {
+      "source": "pass",
+      "at": 1.85,
+      "db": -6,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "impact",
+      "at": 2.99,
+      "db": 0,
+      "pitch": 0,
+      "pan": 0
+    },
+    {
+      "source": "impact-metal-heavy/natural",
+      "at": 3,
+      "db": -7,
+      "pitch": -11,
+      "pan": 0.22
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+*
+!better_sound/
+!pyproject.toml
+!README.md
+!LICENSE
+**/__pycache__

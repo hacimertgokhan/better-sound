@@ -20,16 +20,38 @@ audio,svg{width:100%}audio{height:38px}svg{fill:#7eb09f}
 article:has(audio.playing) svg{fill:#afff96}
 @media(max-width:760px){article{grid-template-columns:1fr 60px}svg{max-height:40px}}
 </style>
-<header>BS / 01 &nbsp; · &nbsp; SOUND LIBRARY</header>
-<h1>better-sound</h1><p>15 original sounds &nbsp; / &nbsp; 48 kHz stereo &nbsp; / &nbsp; Apache 2.0</p>
+<header>BS / 02 &nbsp; · &nbsp; SOUND LIBRARY</header>
+<h1>better-sound</h1><p>6 layered cues + 15 synth previews &nbsp; / &nbsp; 48 kHz stereo &nbsp; / &nbsp; Apache 2.0</p>
 """
 last = ""
-for i, (key, row) in enumerate(CAT.items(), 1):
+import json
+from better_sound.studio import mix, Layer
+
+scores = {
+    p.stem: json.loads(p.read_text()) for p in sorted(Path("scores").glob("*.json"))
+}
+titles = [
+    "96 BPM groove",
+    "Cinematic reveal",
+    "Snow footsteps",
+    "Energy blast",
+    "Treasure discovery",
+    "Heavy door",
+]
+rows = {
+    k: [k, "Layered cues", v["seconds"], title]
+    for (k, v), title in zip(scores.items(), titles)
+}
+for i, (key, row) in enumerate((rows | CAT).items(), 1):
     if last != row[1]:
         last = row[1]
         html += f"<h2>{last}</h2>"
     path = f"samples/{key}.wav"
-    x = render(key)
+    if key in scores:
+        spec = scores[key]
+        x = mix([Layer(**l) for l in spec["layers"]], spec["seconds"], spec["room"], 42)
+    else:
+        x = render(key)
     write(path, SR, x)
     bars = ""
     for j, chunk in enumerate(np.array_split(x, 60)):
