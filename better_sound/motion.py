@@ -9,7 +9,9 @@ C = 343.0
 SOUNDS = {
     "traffic/motor": "car engine exhaust",
     "traffic/road": "car tire wet asphalt spray",
-    "rail/wheels": "train carriage wheel track joint",
+    "rail/wheels": "train carriage continuous rolling rail",
+    "rail/joint": "train axle rail joint clack",
+    "traffic/spray": "tire puddle water splash",
     "rail/whistle": "train horn",
     "air/propeller": "airplane aircraft propeller engine",
 }
@@ -83,61 +85,98 @@ def transport(key, n, seed):
             rng.normal(size=int(t[-1] * rate) + 2),
         )
 
-    if key in ("traffic/motor", "air/propeller"):
-        prop = key == "air/propeller"
-        freq = (74 if prop else 93) * (
-            1 + 0.006 * fluctuation(4) + 0.02 * np.sin(2 * np.pi * 0.31 * t)
+    if key == "traffic/motor":
+        # Combustion pulses through two exhaust resonances, under road noise.
+        hz = rng.uniform(65, 81) * (1 + 0.004 * fluctuation(9) + 0.019 * fluctuation(1))
+        phase = np.cumsum(hz / SR)
+        fire = np.flatnonzero(np.diff(np.floor(phase)) > 0)
+        impulses = np.zeros(n)
+        impulses[fire] = rng.uniform(0.76, 1.15, len(fire)) * np.resize(
+            [1, 0.88, 0.93, 0.8], len(fire)
         )
+        body = sosfilt(
+            butter(2, [48, 230], fs=SR, btype="bandpass", output="sos"), impulses
+        )
+        x = np.tanh(96 * body) + 0.36 * texture(40, 175) + 0.13 * texture(270, 940)
+        x *= 1 + 0.08 * fluctuation(3)
+    elif key == "air/propeller":
+        freq = 74 * (1 + 0.006 * fluctuation(4) + 0.02 * np.sin(2 * np.pi * 0.31 * t))
         phase = np.cumsum(freq * 2 * np.pi / SR)
         x = np.zeros(n)
         for h in range(1, 23):
             x += (
                 np.sin(h * phase + rng.uniform(0, 6.28))
-                * h ** (-0.91 if prop else 0.77)
+                * h ** (-0.91)
                 * (0.65 + 0.35 * np.cos(h * 2.1))
             )
         x += 0.32 * np.sin(0.5 * phase) + 0.1 * np.sin(1.5 * phase)
-        if prop:
-            blade = (0.52 + 0.48 * np.cos(phase)) ** 4
-            x += (
-                texture(65, 850) * (0.35 + blade * 1.45)
-                + 0.21 * texture(900, 4800) * blade
-            )
-        else:
-            x = np.tanh(1.2 * x) + 0.33 * texture(60, 360) + 0.105 * texture(420, 1750)
+        blade = (0.52 + 0.48 * np.cos(phase)) ** 4
+        x += (
+            texture(65, 850) * (0.35 + blade * 1.45) + 0.21 * texture(900, 4800) * blade
+        )
         x *= 1 + 0.09 * fluctuation(15)
     elif key == "traffic/road":
-        x = (
-            0.68 * texture(55, 325)
-            + texture(430, 1460)
-            + 0.78 * texture(1540, 7800)
-            + 0.28 * texture(8000, 15000)
+        tread = texture(510, 1260) * (0.9 + 0.08 * fluctuation(25))
+        water = (texture(1800, 4900) + 0.35 * texture(5200, 11800)) * (
+            0.58 + 0.12 * fluctuation(31)
         )
-        x *= 1 + 0.13 * fluctuation(19) + 0.09 * fluctuation(3)
+        x = (tread + water + 0.55 * texture(55, 310)) * (1 + 0.10 * fluctuation(6))
+    elif key == "traffic/spray":
+        # The patch of water stays at the curb as each wheel crosses it.
+        x = 0.65 * texture(115, 590) + texture(880, 3900) + 0.52 * texture(3800, 12600)
+        x *= (
+            (1 - np.exp(-t / 0.012))
+            * np.exp(-t / 0.085)
+            * (1 + 0.22 * fluctuation(105))
+        )
+        for at in rng.exponential(0.104, 235):
+            i = round(SR * at)
+            if i >= n:
+                continue
+            u = t[: min(860, n - i)]
+            f = rng.uniform(1250, 6900)
+            x[i : i + len(u)] += (
+                rng.uniform(0.05, 0.54)
+                * np.exp(-u / 0.0028)
+                * np.sin(2 * np.pi * f * u * (1 + 6 * u))
+            )
     elif key == "rail/wheels":
-        x = 0.17 * texture(48, 290) + 0.055 * texture(450, 2700)
-        for at in np.arange(0.12, t[-1], 0.64):
-            for delta in (0, 0.115):
-                i = round((at + delta) * SR)
-                if i >= n:
-                    continue
-                u = t[: min(n - i, SR // 3)]
-                strike = rng.normal(size=len(u)) * np.exp(-u * 230)
-                for f, tau, gain in [
-                    (87, 0.076, 1),
-                    (247, 0.045, 0.7),
-                    (641, 0.07, 0.26),
-                    (1842, 0.044, 0.18),
-                    (3260, 0.035, 0.07),
-                ]:
-                    strike += gain * np.sin(2 * np.pi * f * u) * np.exp(-u / tau)
-                x[i : i + len(u)] += strike * rng.uniform(0.48, 0.86)
-        x += 0.036 * texture(2450, 3050) * np.maximum(0, fluctuation(1.2))
+        # Continuous rolling noise. Rail joint impacts are sequenced separately.
+        x = (
+            texture(41, 156)
+            + 0.53 * texture(175, 650)
+            + 0.38 * texture(740, 2150)
+            + 0.15 * texture(2400, 6200)
+        )
+        x *= 1 + 0.09 * fluctuation(12) + 0.08 * fluctuation(4)
+        rub = np.maximum(0, fluctuation(2))
+        x += 0.13 * texture(1720, 1830) * rub + 0.12 * texture(3290, 3440) * rub
+    elif key == "rail/joint":
+        x = texture(80, 540) * np.exp(-t / 0.029) + 0.46 * texture(730, 6700) * np.exp(
+            -t / 0.009
+        )
+        for f, tau, g in [
+            (81, 0.094, 0.92),
+            (163, 0.049, 0.77),
+            (414, 0.061, 0.5),
+            (892, 0.048, 0.36),
+            (1989, 0.087, 0.18),
+            (3221, 0.051, 0.08),
+        ]:
+            x += (
+                g
+                * np.exp(-t / tau)
+                * np.sin(2 * np.pi * f * rng.uniform(0.986, 1.014) * t)
+            )
+        x += 0.28 * np.roll(x, round(0.018 * SR))
+    elif key == "rail/whistle":
+        # Two slightly unstable air horns with independent pressure build-up.
+        x = 0.24 * texture(260, 2000)
+        for f in (348, 433):
+            drift = 1 - 0.04 * np.exp(-t / 0.055) + 0.0014 * fluctuation(12)
+            phase = 2 * np.pi * f * np.cumsum(drift) / SR
+            for h in range(1, 8):
+                x += np.sin(h * phase + rng.uniform(0, 6.28)) * np.exp(-h * 0.44)
     else:
-        x = np.zeros(n)
-        for f in [246.9, 311.1, 369.99, 466.16]:
-            phase = 2 * np.pi * f * np.cumsum(1 + 0.0018 * fluctuation(7)) / SR
-            for h in range(1, 9):
-                x += np.sin(h * phase + rng.uniform(0, 6.28)) * np.exp(-h * 0.37)
-        x += 0.22 * texture(350, 2700)
+        raise ValueError("Unknown transport source")
     return np.column_stack((x, x))

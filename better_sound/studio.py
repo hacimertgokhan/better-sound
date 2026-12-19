@@ -16,6 +16,8 @@ ROOT = Path(__file__).parent
 SOURCES = {
     **BANK,
     **{k: 10 for k in SOUNDS},
+    "rail/joint": 0.4,
+    "traffic/spray": 0.65,
     "weather/rain": 10,
     "weather/thunder": 10,
     **{k: float(v[2]) for k, v in CAT.items()},
@@ -68,7 +70,7 @@ def mix(layers, seconds, room, seed):
         if start >= len(out):
             raise ValueError(f"Layer {i} starts beyond the end")
         if l.source in SOUNDS:
-            x, rate = transport(l.source, SR * 10, seed + i), SR
+            x, rate = transport(l.source, round(SR * SOURCES[l.source]), seed + i), SR
         elif l.source in ("weather/rain", "weather/thunder"):
             x, rate = weather(l.source, seed + i), SR
         elif l.source in BANK:

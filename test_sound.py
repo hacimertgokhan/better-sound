@@ -105,4 +105,13 @@ if __name__ == "__main__":
         y = mix([Layer(**l) for l in spec["layers"]], spec["seconds"], spec["room"], 42)
         assert len(y) == round(SR * spec["seconds"]) and abs(y).max() == 26028
         np.testing.assert_allclose(y, read("samples/" + score.stem + ".wav")[1], atol=2)
+    train = json.loads(Path("scores/platform.json").read_text())["layers"]
+    hits = [e["at"] for e in train if e["source"] == "rail/joint"]
+    assert len(hits) == 20 and hits == sorted(hits)
+    np.testing.assert_allclose(np.diff(hits)[::2], 2.45 / 22, atol=0.00011)
+    road = json.loads(Path("scores/asphalt.json").read_text())["layers"]
+    spray = [e["at"] for e in road if e["source"] == "traffic/spray"]
+    np.testing.assert_allclose(
+        np.diff(spray)[::2], [2.64 / 18, 2.89 / 15], atol=0.00011
+    )
     print("MCP, source bank and previews passed")

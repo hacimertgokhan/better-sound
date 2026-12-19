@@ -1,61 +1,118 @@
 {
   "seconds": 9,
-  "room": 0.1,
+  "room": 0.065,
   "layers": [
     {
       "source": "weather/rain",
-      "db": -28,
-      "cutoff": 3400,
+      "db": -24,
+      "cutoff": 4800,
       "release": 0.55
     },
     {
-      "source": "traffic/road",
-      "at": 0,
-      "db": 4,
-      "motion": {
-        "speed_mps": 21,
-        "distance_m": 4,
-        "closest_s": 3.24
-      },
-      "attack": 0.5,
-      "release": 0.8
-    },
-    {
       "source": "traffic/motor",
-      "at": 0,
-      "db": 0,
       "motion": {
-        "speed_mps": 21,
-        "distance_m": 4,
-        "closest_s": 3.19
+        "speed_mps": 18,
+        "distance_m": 4.4,
+        "closest_s": 2.98
       },
-      "attack": 0.5,
-      "release": 0.8
+      "db": -6,
+      "attack": 0.42,
+      "release": 0.68,
+      "pitch": -1,
+      "cutoff": 1100
     },
     {
       "source": "traffic/road",
-      "at": 0,
+      "motion": {
+        "speed_mps": 18,
+        "distance_m": 4.4,
+        "closest_s": 2.98
+      },
       "db": 2,
+      "attack": 0.42,
+      "release": 0.68,
+      "cutoff": 10500
+    },
+    {
+      "source": "traffic/spray",
+      "at": 2.998,
+      "db": -13,
+      "pan": 0.19,
+      "pitch": 0,
+      "cutoff": 10500
+    },
+    {
+      "source": "traffic/road",
       "motion": {
-        "speed_mps": -14,
-        "distance_m": 8,
-        "closest_s": 6.18
+        "speed_mps": 18,
+        "distance_m": 4.4,
+        "closest_s": 3.1267
       },
-      "attack": 0.5,
-      "release": 0.8
+      "db": 1,
+      "attack": 0.42,
+      "release": 0.68,
+      "cutoff": 7700
+    },
+    {
+      "source": "traffic/spray",
+      "at": 3.1447,
+      "db": -16,
+      "pan": 0.19,
+      "pitch": -2,
+      "cutoff": 10500
     },
     {
       "source": "traffic/motor",
-      "at": 0,
-      "db": 0,
       "motion": {
-        "speed_mps": -14,
-        "distance_m": 8,
-        "closest_s": 6.26
+        "speed_mps": -15,
+        "distance_m": 7.2,
+        "closest_s": 6.22
       },
-      "pitch": -3,
-      "attack": 0.5,
-      "release": 0.8
+      "db": -4,
+      "attack": 0.42,
+      "release": 0.68,
+      "pitch": -4,
+      "cutoff": 1100
+    },
+    {
+      "source": "traffic/road",
+      "motion": {
+        "speed_mps": -15,
+        "distance_m": 7.2,
+        "closest_s": 6.22
+      },
+      "db": 4,
+      "attack": 0.42,
+      "release": 0.68,
+      "cutoff": 10500
+    },
+    {
+      "source": "traffic/spray",
+      "at": 6.238,
+      "db": -20,
+      "pan": -0.25,
+      "pitch": 0,
+      "cutoff": 6200
+    },
+    {
+      "source": "traffic/road",
+      "motion": {
+        "speed_mps": -15,
+        "distance_m": 7.2,
+        "closest_s": 6.4127
+      },
+      "db": 3,
+      "attack": 0.42,
+      "release": 0.68,
+      "cutoff": 7700
+    },
+    {
+      "source": "traffic/spray",
+      "at": 6.4307,
+      "db": -23,
+      "pan": -0.25,
+      "pitch": -2,
+      "cutoff": 6200
     }
   ]
 }

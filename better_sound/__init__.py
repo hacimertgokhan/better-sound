@@ -107,6 +107,7 @@ def install_skill(client):
         if dest.exists():
             entry = dest / "SKILL.md"
             prior = {
+                "e6890ca3674c08db1321170391fc48e5ac2bb923a8b8078f319b54c50a60ffe1",
                 "5822ce6ca57af1456174e1360baa17f90b6fc3fc98eab16301472dc73a3eb4ab",
                 "279ad3c6f82a60abf56182386bc09754b39b85b50374ad2db0f0cff0e141be89",
             }

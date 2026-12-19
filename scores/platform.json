@@ -1,104 +1,220 @@
 {
   "seconds": 10,
-  "room": 0.22,
+  "room": 0.29,
   "layers": [
     {
       "source": "rail/whistle",
-      "at": 0.32,
-      "db": 5,
+      "at": 0.56,
+      "db": 1,
+      "attack": 0.09,
+      "release": 0.23,
+      "length": 1.25,
+      "cutoff": 2000,
       "motion": {
-        "speed_mps": -25,
-        "distance_m": 9,
-        "closest_s": 3.05
-      },
-      "length": 1.22,
-      "attack": 0.085,
-      "release": 0.14
-    },
-    {
-      "source": "rail/whistle",
-      "at": 1.87,
-      "db": 3,
-      "motion": {
-        "speed_mps": -25,
-        "distance_m": 9,
-        "closest_s": 1.5
-      },
-      "length": 0.64,
-      "attack": 0.055,
-      "release": 0.15
+        "speed_mps": -22,
+        "distance_m": 8,
+        "closest_s": 2.54
+      }
     },
     {
       "source": "rail/wheels",
-      "at": 0.0,
-      "db": 0,
       "motion": {
-        "speed_mps": -25,
-        "distance_m": 9,
-        "closest_s": 3.37
+        "speed_mps": -22,
+        "distance_m": 8,
+        "closest_s": 3.4818
       },
-      "attack": 0.4,
-      "release": 0.72
+      "db": 2,
+      "attack": 0.42,
+      "release": 0.68,
+      "cutoff": 6500
+    },
+    {
+      "source": "rail/joint",
+      "at": 3.1,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 3.2114,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 3.7545,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 3.8659,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
     },
     {
       "source": "rail/wheels",
-      "at": 0.067,
-      "db": 0,
       "motion": {
-        "speed_mps": -25,
-        "distance_m": 9,
-        "closest_s": 4.1
+        "speed_mps": -22,
+        "distance_m": 8,
+        "closest_s": 4.4364
       },
-      "attack": 0.4,
-      "release": 0.72
+      "db": 0,
+      "attack": 0.42,
+      "release": 0.68,
+      "cutoff": 6500
+    },
+    {
+      "source": "rail/joint",
+      "at": 4.0545,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 4.1659,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 4.7091,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 4.8205,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
     },
     {
       "source": "rail/wheels",
-      "at": 0.134,
-      "db": 0,
       "motion": {
-        "speed_mps": -25,
-        "distance_m": 9,
-        "closest_s": 4.83
+        "speed_mps": -22,
+        "distance_m": 8,
+        "closest_s": 5.3909
       },
-      "attack": 0.4,
-      "release": 0.72
+      "db": 0,
+      "attack": 0.42,
+      "release": 0.68,
+      "cutoff": 6500
+    },
+    {
+      "source": "rail/joint",
+      "at": 5.0091,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 5.1205,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 5.6636,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 5.775,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
     },
     {
       "source": "rail/wheels",
-      "at": 0.201,
-      "db": 0,
       "motion": {
-        "speed_mps": -25,
-        "distance_m": 9,
-        "closest_s": 5.56
+        "speed_mps": -22,
+        "distance_m": 8,
+        "closest_s": 6.3455
       },
-      "attack": 0.4,
-      "release": 0.72
+      "db": 0,
+      "attack": 0.42,
+      "release": 0.68,
+      "cutoff": 6500
+    },
+    {
+      "source": "rail/joint",
+      "at": 5.9636,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 6.075,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 6.6182,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 6.7295,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
     },
     {
       "source": "rail/wheels",
-      "at": 0.268,
-      "db": 0,
       "motion": {
-        "speed_mps": -25,
-        "distance_m": 9,
-        "closest_s": 6.29
+        "speed_mps": -22,
+        "distance_m": 8,
+        "closest_s": 7.3
       },
-      "attack": 0.4,
-      "release": 0.72
+      "db": 0,
+      "attack": 0.42,
+      "release": 0.68,
+      "cutoff": 6500
     },
     {
-      "source": "rail/wheels",
-      "at": 0.335,
-      "db": 0,
-      "motion": {
-        "speed_mps": -25,
-        "distance_m": 9,
-        "closest_s": 7.02
-      },
-      "attack": 0.4,
-      "release": 0.72
+      "source": "rail/joint",
+      "at": 6.9182,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 7.0295,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 7.5727,
+      "db": -17,
+      "pan": -0.11,
+      "attack": 0.0006
+    },
+    {
+      "source": "rail/joint",
+      "at": 7.6841,
+      "db": -19,
+      "pan": -0.11,
+      "attack": 0.0006
     }
   ]
 }
