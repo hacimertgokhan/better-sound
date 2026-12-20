@@ -8,6 +8,7 @@ rules: tempo range, scale, chord progressions, drum grids and instruments.
 import numpy as np
 from scipy.signal import butter, sosfilt, oaconvolve
 from .engine import SR
+from . import band
 
 GENRES = {
     "trap": "Dark trap beat: half-time snare, rolling hi-hats, sliding 808, bell melody",
@@ -316,6 +317,26 @@ def song(genre="lofi", seconds=60.0, bpm=None, key=None, seed=1, loop=False):
     plan = _sections(bars, genre, loop)
     prog = _progression(genre, rng)
     swing = SWING.get(genre, 0.0)
+    if genre in band.GENRES:
+        mixed, labels = band.render(genre, bpm, NOTE[tonic], bars, n, seed, loop, seconds)
+        if loop:
+            end = int(round(total * SR))
+            tail = mixed[end:]
+            mixed = mixed[:end].copy()
+            mixed[: len(tail)] += tail[:end]
+            mixed = band.limit(mixed, 0.89)
+        else:
+            end = int(seconds * SR)
+            mixed = mixed[:end].copy()
+            fade_in = int(min(0.02, total / 10) * SR)
+            mixed[:fade_in] *= np.linspace(0, 1, fade_in)[:, None]
+            fade = min(int(4 * SR), end // 6)
+            mixed[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 1.5
+        audio = np.round(np.clip(mixed, -0.891, 0.891) * 32767).astype("<i2")
+        minor = genre in ("boombap", "cinematic") or key.endswith("m")
+        info = dict(genre=genre, bpm=round(bpm, 2), key=tonic + ("m" if minor else ""), bars=bars,
+                    seconds=round(len(audio) / SR, 3), loop=loop, progression=labels, seed=seed)
+        return audio, info
 
     drums, bass, music, fx = Bus(n), Bus(n), Bus(n), Bus(n)
     kicks = []

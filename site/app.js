@@ -4,7 +4,9 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 // ------------------------------------------------------------------ language
 const TR = {
-  "nav.listen": "Dinle", "nav.music": "Müzik", "nav.install": "Kurulum", "nav.quality": "Kalite",
+  "nav.listen": "Dinle", "nav.cta": "Örnekleri çal",
+  "fc.title": "İlk sesini bir dakikada üret.", "fc.text": "Tek komut CLI'ı, MCP sunucusunu ve ajan skill'ini kurar. Her şey çevrimdışı üretilir.",
+  "f.product": "Ürün", "f.community": "Topluluk", "f.made": "Bu sayfadaki her örnek sentezlendi, kaydedilmedi.", "f.top": "Başa dön ↑", "nav.music": "Müzik", "nav.install": "Kurulum", "nav.quality": "Kalite",
   "hero.title": "Sesi tarif et. Hemen dinle.",
   "hero.text": "Ses efektleri, Foley, hareketli kaynaklar ve fon müzikleri; kısa bir tariften, kendi bilgisayarında sentezlenir. Aşağıdaki örneklerden birine bas.",
   "hero.listen": "Örnekleri dinle", "hero.install": "Better Sound'u kur",
@@ -38,7 +40,7 @@ const EN_HINTS = {
 };
 const english = new Map();
 let lang = "en";
-try { lang = localStorage.getItem("bs-lang") || (navigator.language.startsWith("tr") ? "tr" : "en"); } catch {}
+try { lang = localStorage.getItem("bs-lang") || "en"; } catch {}
 const t = (key, fallback) => (lang === "tr" ? TR[key] : EN_HINTS[key]) ?? fallback ?? key;
 function applyLang() {
   root.lang = lang;
@@ -46,17 +48,56 @@ function applyLang() {
     if (!english.has(el)) english.set(el, el.textContent);
     el.textContent = lang === "tr" ? TR[el.dataset.i18n] ?? english.get(el) : english.get(el);
   }
-  $("#localeLabel").innerHTML = lang === "tr" ? "🇹🇷 <span>Türkçe</span>" : "🇬🇧 <span>English</span>";
+  $$(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  requestAnimationFrame(glide);
   renderChips();
   renderCards();
   $$("#briefs button[aria-pressed=true]").forEach((b) => ($("#briefHint").textContent = t(b.dataset.hint)));
 }
-$$(".locale button").forEach((b) => (b.onclick = () => {
+$$(".seg button").forEach((b) => (b.onclick = () => {
   lang = b.dataset.lang;
   try { localStorage.setItem("bs-lang", lang); } catch {}
-  b.closest("details").open = false;
   applyLang();
 }));
+
+// ------------------------------------------------------------------ navbar
+const navLinks = $$("#toplinks a");
+const glider = $(".glider");
+let activeLink = null;
+function glide() {
+  const a = activeLink;
+  glider.style.opacity = a ? 1 : 0;
+  if (a) { glider.style.left = a.offsetLeft + "px"; glider.style.width = a.offsetWidth + "px"; }
+}
+function spy() {
+  $(".nav").classList.toggle("scrolled", scrollY > 20);
+  let found = null;
+  for (const a of navLinks) {
+    const s = document.querySelector(a.hash);
+    if (s && s.getBoundingClientRect().top < innerHeight * 0.4) found = a;
+  }
+  if (found !== activeLink) {
+    activeLink = found;
+    navLinks.forEach((a) => a.classList.toggle("active", a === found));
+    glide();
+  }
+}
+addEventListener("scroll", spy, { passive: true });
+addEventListener("resize", glide);
+spy();
+const burger = $("#burger"), sheet = $("#sheet");
+burger.onclick = (e) => {
+  e.stopPropagation();
+  sheet.hidden = !sheet.hidden;
+  burger.setAttribute("aria-expanded", String(!sheet.hidden));
+};
+$$("#sheet a").forEach((a) => (a.onclick = () => { sheet.hidden = true; burger.setAttribute("aria-expanded", "false"); }));
+const installCmd = "uv tool install --python 3.12 https://github.com/hacimertgokhan/better-sound/releases/download/v0.7.0/better_sound-0.7.0-py3-none-any.whl && better-sound --install-skill all";
+$(".footShell code").textContent = installCmd;
+$("#footCopy").onclick = async () => {
+  try { await navigator.clipboard.writeText(installCmd); $("#footCopy").textContent = t("copied", "Copied ✓"); setTimeout(() => ($("#footCopy").textContent = t("copy", "Copy")), 1600); }
+  catch { window.prompt("Copy", installCmd); }
+};
 
 // ------------------------------------------------------------------ theme
 try { root.classList.toggle("light", localStorage.getItem("bs-theme") === "light"); } catch {}
@@ -65,7 +106,7 @@ $("#theme").onclick = () => {
   try { localStorage.setItem("bs-theme", light ? "light" : "dark"); } catch {}
 };
 document.addEventListener("click", (e) => {
-  for (const m of $$("header details")) if (!m.contains(e.target)) m.open = false;
+  if (!sheet.hidden && !e.target.closest(".nav")) { sheet.hidden = true; burger.setAttribute("aria-expanded", "false"); }
 });
 
 // ------------------------------------------------------------------ audio
@@ -109,6 +150,7 @@ function play(sample) {
 }
 function sync() {
   const playing = !audio.paused;
+  document.body.classList.toggle("playing", playing);
   $("#toggle").className = playing ? "icon-pause" : "icon-play";
   for (const card of $$(".card")) {
     const on = current && card.dataset.id === current.id;
