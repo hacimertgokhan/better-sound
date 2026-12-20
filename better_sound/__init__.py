@@ -7,6 +7,7 @@ from pathlib import Path
 from scipy.io.wavfile import write
 from .engine import SR, render
 from .train import CAT, rank
+from .music import GENRES, song
 
 
 def search(prompt: str = "") -> list[dict]:
@@ -31,6 +32,19 @@ def generate(
     return save(preset, audio)
 
 
+def music(
+    genre: str = "lofi",
+    seconds: float = 60,
+    bpm: float | None = None,
+    key: str | None = None,
+    seed: int = 1,
+    loop: bool = False,
+) -> dict:
+    """Render an original backing track to a new local WAV (5–600 seconds). Genres: trap, phonk, boombap (rap), lofi, jazz, ambient (background), cinematic. Optional bpm 40–220, key like F#m or Bb, seed for another take, loop for a seamless whole-bar loop. Returns the path and the arrangement."""
+    audio, info = song(genre, seconds, bpm, key, seed, loop)
+    return dict(path=save(info["genre"], audio), **info)
+
+
 def save(preset, audio):
     folder = Path(os.getenv("BETTER_SOUND_DIR", "renders")).expanduser().resolve()
     folder.mkdir(parents=True, exist_ok=True)
@@ -49,6 +63,7 @@ def serve():
     app.tool()(generate)
     app.tool()(browse)
     app.tool()(compose)
+    app.tool()(music)
     app.run(transport="stdio")
 
 
@@ -63,10 +78,19 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--browse")
     group.add_argument("--compose", type=Path)
+    group.add_argument("--music", metavar="GENRE", help=", ".join(GENRES))
+    parser.add_argument("--seconds", type=float, default=60)
+    parser.add_argument("--bpm", type=float)
+    parser.add_argument("--key")
+    parser.add_argument("--loop", action="store_true")
     group.add_argument(
         "--install-skill", choices=["all", "claude", "codex", "opencode"]
     )
     args = vars(parser.parse_args())
+    extra = {k: args.pop(k) for k in ("seconds", "bpm", "key", "loop")}
+    if genre := args.pop("music"):
+        print(json.dumps(music(genre, seed=args["seed"], **extra), indent=2))
+        return
     if client := args.pop("install_skill"):
         return install_skill(client)
     if (query := args.pop("browse")) is not None:
@@ -110,6 +134,7 @@ def install_skill(client):
                 "e6890ca3674c08db1321170391fc48e5ac2bb923a8b8078f319b54c50a60ffe1",
                 "5822ce6ca57af1456174e1360baa17f90b6fc3fc98eab16301472dc73a3eb4ab",
                 "279ad3c6f82a60abf56182386bc09754b39b85b50374ad2db0f0cff0e141be89",
+                "b9242497f31422e71756f749e1f5edfb54bd6d8238ff8516ce471c0b74d551df",
             }
             if (
                 entry.is_file()

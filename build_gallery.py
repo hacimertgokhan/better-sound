@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io.wavfile import write
 from better_sound import CAT, SR, render
+from better_sound.music import GENRES, song
 
 Path("samples").mkdir(exist_ok=True)
 html = """<!doctype html><html lang="en"><meta charset="utf-8">
@@ -20,8 +21,8 @@ audio,svg{width:100%}audio{height:38px}svg{fill:#7eb09f}
 article:has(audio.playing) svg{fill:#afff96}
 @media(max-width:760px){article{grid-template-columns:1fr 60px}svg{max-height:40px}}
 </style>
-<header>BS / 05 &nbsp; · &nbsp; SOUND LIBRARY</header>
-<h1>Better Sound</h1><p>10 layered cues + 15 synth previews &nbsp; / &nbsp; 48 kHz stereo &nbsp; / &nbsp; Apache 2.0</p>
+<header>BS / 06 &nbsp; · &nbsp; SOUND LIBRARY</header>
+<h1>Better Sound</h1><p>10 layered cues + 15 synth previews + 7 music beds &nbsp; / &nbsp; 48 kHz stereo &nbsp; / &nbsp; Apache 2.0</p>
 """
 last = ""
 import json
@@ -69,6 +70,20 @@ for i, (key, row) in enumerate((rows | CAT).items(), 1):
     html += f"""<article><div><strong>{i:02} &nbsp; {key.title()}</strong>
     <small>{row[3]} · {row[2]}s</small></div><svg viewBox="0 0 180 40">{bars}</svg>
     <audio controls preload="metadata" aria-label="{key}" src="{path}"></audio>
+    <a download href="{path}">WAV</a></article>"""
+MUSIC = {g: [f"music-{g}", "Music beds", 12, GENRES[g]] for g in GENRES}
+html += "<h2>Music beds</h2>"
+for j, (g, row) in enumerate(MUSIC.items(), i + 1):
+    path = f"samples/{row[0]}.wav"
+    x, _ = song(g, row[2], seed=7)
+    write(path, SR, x)
+    bars = ""
+    for k, chunk in enumerate(np.array_split(x, 60)):
+        h = max(2, round(abs(chunk).max() / 29200 * 40))
+        bars += f'<rect x="{k * 3}" y="{20 - h / 2}" width="2" height="{h}"/>'
+    html += f"""<article><div><strong>{j:02} &nbsp; {g.title()}</strong>
+    <small>{row[3]} · {row[2]}s excerpt</small></div><svg viewBox="0 0 180 40">{bars}</svg>
+    <audio controls preload="metadata" aria-label="{g}" src="{path}"></audio>
     <a download href="{path}">WAV</a></article>"""
 html += """<script>
 const clips = [...document.querySelectorAll('audio')];

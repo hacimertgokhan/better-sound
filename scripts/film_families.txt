@@ -1,0 +1,25 @@
+# Cinematic and film families for scripts/fetch_freesound.py (CC0 only)
+whoosh-cinematic|cinematic whoosh
+whoosh-fast|fast whoosh swoosh
+braam|braam trailer horn
+sub-drop|sub drop bass
+riser-cinematic|cinematic riser
+hit-cinematic|cinematic hit impact
+boom-trailer|trailer boom
+stinger-horror|horror stinger
+reverse-swell|reverse cymbal swell
+explosion-large|large explosion
+gunshot-distant|distant gunshot
+punch-film|movie punch
+glass-shatter|glass shatter break
+door-slam|door slam
+footstep-gravel|footsteps gravel
+footstep-heels|high heels footsteps
+wind-howl|wind howling
+fire-crackle|fire crackling
+water-splash|water splash
+helicopter-flyby|helicopter flyby
+heartbeat|heartbeat
+clock-tick|clock ticking
+sword-clash|sword clash metal
+magic-spell|magic spell

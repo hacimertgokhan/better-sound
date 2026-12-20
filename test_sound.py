@@ -53,6 +53,11 @@ async def smoke():
             )
             assert not result.isError, result
             assert read(result.content[0].text)[1].shape == (96000, 2)
+            result = await client.call_tool(
+                "music", {"genre": "phonk", "seconds": 6, "seed": 2}
+            )
+            assert not result.isError, result
+            assert "phonk" in result.content[0].text
 
 
 def check_motion():
@@ -114,4 +119,15 @@ if __name__ == "__main__":
     np.testing.assert_allclose(
         np.diff(spray)[::2], [2.64 / 18, 2.89 / 15], atol=0.00011
     )
-    print("MCP, source bank and previews passed")
+    from better_sound.music import GENRES, song
+
+    for g in GENRES:
+        a, info = song(g, 12, seed=7)
+        assert a.shape == (12 * SR, 2) and abs(a).max() <= 29200, g
+        assert not a[[0, -1]].any() or abs(a[-1]).max() < 50
+        np.testing.assert_allclose(a, read(f"samples/music-{g}.wav")[1], atol=1)
+    b, info = song("rap", 20, bpm=90, key="F#m", seed=3, loop=True)
+    assert info["genre"] == "boombap" and info["key"] == "F#m"
+    assert abs(len(b) / SR - info["bars"] * 4 * 60 / 90) < 1e-3
+    assert np.array_equal(b, song("boombap", 20, bpm=90, key="F#m", seed=3, loop=True)[0])
+    print("MCP, source bank, music and previews passed")

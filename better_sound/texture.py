@@ -3,7 +3,7 @@
 from pathlib import Path
 import json
 import numpy as np
-from .acoustics import MODEL, excite
+from .partials import family, render
 from .engine import SR
 
 PROFILES = json.loads(Path(__file__).with_name("profiles.json").read_text())
@@ -31,8 +31,7 @@ BANK = {
 def synth(key, seed):
     name, style = key.split("/")
     _, ratio, tilt = STYLES[style]
-    with np.load(MODEL) as data:
-        profile = data[name]
-    return excite(
-        profile, round(SR * BANK[key]), ratio, tilt, np.random.default_rng(seed), name
+    y = render(
+        family(name), round(SR * BANK[key]), np.random.default_rng(seed), ratio, tilt, name
     )
+    return np.column_stack((y, y))

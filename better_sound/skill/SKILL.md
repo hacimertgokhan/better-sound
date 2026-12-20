@@ -1,6 +1,6 @@
 ---
 name: better-sound
-description: Create and revise local stereo WAV effects, game Foley, video transitions, short music cues and layered soundscapes from natural language in any language. Use for sound design and timed audio rendering, including Turkish requests such as ses efekti üret. Excludes voice cloning and full song generation.
+description: Create and revise local stereo WAV effects, game Foley, film and video transitions, layered soundscapes and instrumental music beds (trap, phonk, rap, lo-fi, jazz, ambient, cinematic) from natural language in any language. Use for sound design, background music and timed audio rendering, including Turkish requests such as ses efekti üret or fon müziği yap. Excludes voice cloning, vocals and copies of existing songs.
 ---
 
 # Better Sound
@@ -14,6 +14,7 @@ Use the better-sound MCP tools if available. Otherwise use the installed better-
 - Place traffic/spray at a fixed puddle, twice per car with a spacing of wheelbase in metres divided by absolute speed in m/s. For trains, rail/wheels supplies continuous rolling. Add stationary rail/joint events at the track joint using each axle distance divided by absolute speed. Avoid overlapping free-running click loops.
 - For natural scenes, begin with the natural style. Separate the contact, weight and release. Use a quiet room outdoors. For rain or distant thunder use weather/rain and weather/thunder, each ten seconds long.
 - Arrange 1–96 layers. For a heavy door, try a latch, a quiet creak, a wood impact and a lower, delayed body. For steps, alternate takes, vary pitch slightly and pan subtly. For a distant event reduce cutoff and raise room. For music schedule beats at 60/BPM seconds. Avoid a clipped tail unless requested.
+- For background music or beats use the music tool or `better-sound --music GENRE --seconds N`. Genres: trap, phonk, boombap (rap, hiphop), lofi, jazz, ambient (background), cinematic (trailer). Lengths are 5–600 seconds. Set bpm and key (e.g. F#m, Bb) when the user specifies them, loop for a seamless whole-bar loop, and another seed for a new take. Do not promise a copy of an existing song or artist; describe the result as an original instrumental in that style. To combine effects with a bed, render them separately and mix them in the user's editor.
 - Call compose with the score or write JSON in the project and run `better-sound --compose cue.json`. The CLI prints a new file path. Set BETTER_SOUND_DIR to the desired destination. Keep the score to revise the same cue.
 - Confirm the output exists and its duration matches. Return a playable file link and the score. If an exact source is missing, describe any approximation. Never claim you listened if you only inspected metadata.
 

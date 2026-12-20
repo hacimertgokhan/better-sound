@@ -4,21 +4,49 @@ The training set includes 1,449 decoded, deduplicated CC0 references from 18 col
 
 ## Synthesis
 
-The duration model estimates regularized log durations using the entire corpus as a prior. The acoustic model pools families with at least three takes. Two analysis windows (2,048 and 384 samples at 48 kHz) resolve low resonances and high-frequency attacks. Each of the 154 families retains a pooled magnitude envelope at 176 frequencies and 96 time positions. Neither phases nor individual recordings are saved. The initial ten-band estimates remain in profiles.json for backwards compatibility.
+The duration model estimates regularized log durations using the entire corpus as a prior. The ten-band estimates remain in profiles.json for backwards compatibility.
 
-Each render excites the envelope with fresh seeded noise. Short impulses simulate contact, with additional spectral contrast for ringing surfaces. The direct source is centred before panning and stereo room reflections. Twelve transformations control timing, spectral balance and resonance. Rain and thunder use independent procedural generators. These are statistical and procedural models. They cannot reconstruct dialogue, detailed melodies or the exact motion of a real object.
+Since 0.6 every family is modelled as **sinusoidal partials plus a residual noise envelope**:
+
+- Each take is analysed with a 2,048-sample window, zero-padded to 8,192 bins. Spectral peaks with at least 14 dB prominence become partials. Their share of the energy decides whether the take is tonal (at least 50 %) or shaped noise.
+- For tonal takes, the residual envelope keeps the 25th percentile across neighbouring bins, so the partials are not counted twice. Noise-like takes keep the full two-resolution envelope (2,048 and 384 samples) at 176 frequencies and 96 time positions.
+- Takes are clustered by envelope and partial content into up to four variants. Each variant pools at least two takes. Before pooling, takes are transposed to the variant's median pitch, so takes in different keys do not merge into a chord. The spread of pitch is kept and applied as random transposition.
+- Pooled partials are stored as 24 continuous tracks over 160 time positions (5-cent frequency steps). Neither phases nor individual recordings are saved.
+
+Each render chooses a variant, then drives the noise envelope with fresh seeded noise and the partials with phase-continuous oscillators. Both use the same random time warp and pitch jitter. Short impulses simulate contact, with additional spectral contrast for ringing surfaces. Rain, thunder, transport and music use independent procedural generators. These are statistical and procedural models. They cannot reconstruct dialogue, detailed melodies or the exact motion of a real object.
+
+## Held-out evaluation
+
+`scripts/evaluate.py` holds out every fourth take of each family with at least four takes (319 takes), refits on the rest and compares three renders per held-out take. The oracle row compares each held-out take with the real held-in takes of its family: the spread between real recordings. Values are mean absolute dB errors, lower is better.
+
+| Model | 24 log bands | RMS envelope | Log-mel 64×48 | Spectral flatness |
+| --- | --- | --- | --- | --- |
+| Real takes (oracle) | 10.48 | 7.61 | 15.29 | 5.98 |
+| 0.5 noise envelope | 10.14 | 6.11 | 15.51 | 8.98 |
+| **0.6 partials + noise** | **10.00** | **5.76** | **14.72** | **6.84** |
+
+Flatness measures the balance between tone and noise. The 0.5 model rendered every family as filtered noise, so coins, power-ups, interface tones and jingles sounded hissy. Band, envelope and mel errors reward averages, so they should be read with flatness and by listening. Remaining weak spots are soft heavy impacts and tightly tuned glass.
 
 ## Refit locally
 
-Install with `python -m pip install -e '.[training]'`. Prepare private audio folders, one per pack, with lowercase numbered names such as `footstep-snow-001.ogg`. Matching stems are grouped across packs. Run both trainers on the same dataset.
+Install with `python -m pip install -e '.[training]'`. Prepare private audio folders, one per pack, with lowercase numbered names such as `footstep-snow-001.ogg`. Matching stems are grouped across packs. `scripts/prepare_data.py` builds that layout from the source index.
 
 ```sh
-python better_sound/fit.py /path/to/private-data
-python -m better_sound.acoustics /path/to/private-data
+git clone --depth 1 https://github.com/Mcamento8/open-game-sfx-index /path/to/index
+python scripts/prepare_data.py /path/to/index/audio /path/to/prepared
+python better_sound/fit.py /path/to/prepared
+python -m better_sound.partials /path/to/prepared
+python scripts/evaluate.py /path/to/prepared
 python build_gallery.py
 python test_sound.py
 ```
 
-## Reference check
+## Adding film and cinematic families
 
-A development check compared five seeds (0–4) in the natural style against each family's mean normalized log spectrum. Welch power was summed in 24 logarithmic bands from 60 Hz to 15 kHz, with a −60 dB floor. Mean absolute band error fell from 14.40 dB to 4.75 dB across snow, wood and concrete footsteps, heavy metal and wood impacts, light glass impacts, cloth, closing doors, creaks and small metal. This compares training references, not held-out sounds. It measures timbre only. Audition motion, timing and realism separately.
+Training data must be CC0 or explicitly licensed for model training and redistribution of derived parameters. Do not train on audio ripped from YouTube, Spotify or other streaming services, Sonniss GDC bundles, or the Pixabay library. Their terms do not allow this use.
+
+`scripts/fetch_freesound.py` downloads Creative Commons 0 previews only, with a Freesound API token, and writes a ledger of sound IDs and authors. `scripts/film_families.txt` lists 24 film families, including whooshes, braams, sub drops, risers, trailer hits, explosions, glass, fire, wind and footsteps. Fetch them into the prepared folder, then refit as above. List the ledger in this file before publishing a model trained on it.
+
+## Music
+
+Music beds are rule-based and contain no learned parameters. Drum grids, chord progressions, walking-bass and melody rules are written for each genre. Instruments are additive, subtractive and noise synthesis. The mix applies sidechain ducking, convolution reverb with generated impulse responses, glue compression and a soft limiter.
