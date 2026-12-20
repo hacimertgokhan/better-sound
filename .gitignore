@@ -5,3 +5,5 @@ build/
 .DS_Store
 renders/
 better_sound/audio/
+site/samples
+_site/

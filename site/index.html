@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Better Sound · Listen to generated sound effects and music beds</title>
+<meta name="description" content="Listen to sound effects, Foley, motion scenes and music beds rendered locally by Better Sound, an offline sound design studio for AI agents.">
+<meta property="og:title" content="Better Sound · Listening room">
+<meta property="og:description" content="Describe a sound. Direct the mix. Render a WAV. 32 previews rendered locally from CC0-trained models and procedural music.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hacimertgokhan.github.io/better-sound/">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="logo.svg" width="31" height="31" alt="">Better Sound</a>
+    <nav class="toplinks">
+      <a href="#listen" data-i18n="nav.listen">Listen</a>
+      <a href="#music" data-i18n="nav.music">Music</a>
+      <a href="#install" data-i18n="nav.install">Install</a>
+      <a href="#quality" data-i18n="nav.quality">Quality</a>
+    </nav>
+    <button id="theme" aria-label="Toggle theme"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M21 14A10 10 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button>
+    <details class="locale"><summary><span id="localeLabel">🇬🇧 <span>English</span></span> ﹀</summary><div><button data-lang="en">🇬🇧 English</button><button data-lang="tr">🇹🇷 Türkçe</button></div></details>
+    <a aria-label="GitHub" class="git" href="https://github.com/hacimertgokhan/better-sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a12 12 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 3 .1 3.3.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.7-5.5 6 .5.4.9 1.2.9 2.4v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .6"/></svg>GitHub</a>
+  </div>
+</header>
+
+<div class="margins" aria-hidden="true"><canvas width="120" height="120" data-sprite="note"></canvas><canvas width="120" height="120" data-sprite="wave"></canvas><canvas width="120" height="120" data-sprite="speaker"></canvas></div>
+
+<main class="home">
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-i18n="hero.title">Describe a sound. Hear it rendered.</h1>
+      <p data-i18n="hero.text">Sound effects, Foley, moving sources and music beds, synthesized on your machine from a brief. Press play on any preview below.</p>
+      <div class="buttons">
+        <a class="primary" href="#listen" data-i18n="hero.listen">Listen to samples</a>
+        <a href="#install" data-i18n="hero.install">Install Better Sound</a>
+      </div>
+    </div>
+    <canvas id="matrix" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="wrap showcase" id="music">
+    <h2 data-i18n="show.title">One brief. Effects and music.</h2>
+    <p data-i18n="show.text">Ask your agent for a sound, a layered scene or a backing track. Everything renders locally to 48 kHz stereo WAV.</p>
+    <article class="poster rose">
+      <div class="pitch">
+        <span data-i18n="rose.tag">Music beds · 5 s to 10 min</span>
+        <h3 data-i18n="rose.title">Beats on demand.</h3>
+        <p data-i18n="rose.text">Trap, phonk, rap, lo-fi, jazz, ambient and cinematic beds with intro, hook, break and outro, or as seamless loops. No samples, no vocals.</p>
+        <a href="#listen" data-filter="Music beds" data-i18n="rose.link">Hear all seven ↗</a>
+      </div>
+      <div class="swivel">
+        <div class="caps" aria-hidden="true"><i>♪</i><i>808</i><i>♫</i></div>
+        <div class="editor deck">
+          <div class="deckHead"><span>better-sound --music</span><output id="deckGenre">phonk</output></div>
+          <div class="genres" role="group" aria-label="Genre" id="genres"></div>
+          <div class="deckCmd"><span>$</span><code id="deckCmd">better-sound --music phonk --seconds 90</code></div>
+        </div>
+      </div>
+    </article>
+    <article class="poster aqua">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="pitch">
+        <span data-i18n="aqua.tag">CC0 training · 154 families</span>
+        <h3 data-i18n="aqua.title">Learned, not copied.</h3>
+        <p data-i18n="aqua.text">Partials and noise envelopes pooled from 1,449 public-domain takes. Every render is a fresh waveform. No recordings ship with the package.</p>
+        <a href="https://github.com/hacimertgokhan/better-sound/blob/main/TRAINING.md" data-i18n="aqua.link">Read the model card ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap library" id="listen">
+    <h2 data-i18n="lib.title">Listening room.</h2>
+    <p data-i18n="lib.text">32 previews, rendered by the current release. Download any WAV, or open its score on GitHub.</p>
+    <div class="chips" role="group" aria-label="Filter" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="launchpad wrap" id="install">
+    <h2 data-i18n="inst.title">Two steps to your first sound.</h2>
+    <div class="duo">
+      <div>
+        <h3><b>1</b><span data-i18n="inst.one">Install the CLI and skill</span></h3>
+        <div class="installer">
+          <div class="tabs" id="managers">
+            <button aria-pressed="true" data-command="uv tool install --python 3.12 https://github.com/hacimertgokhan/better-sound/releases/download/v0.6.0/better_sound-0.6.0-py3-none-any.whl &amp;&amp; better-sound --install-skill all">uv</button>
+            <button aria-pressed="false" data-command="docker run --rm -i -v &quot;$PWD/renders:/audio&quot; ghcr.io/hacimertgokhan/better-sound:v0.6.0">Docker</button>
+            <button aria-pressed="false" data-command="codex mcp add better-sound -- better-sound-mcp">MCP</button>
+            <button class="clip" data-i18n="copy">Copy</button>
+          </div>
+          <div class="shell"><span aria-hidden="true">$</span><code id="managerCmd"></code></div>
+          <p data-i18n="inst.note">Python 3.11+. Works offline with Codex, Claude Code and OpenCode. Restart your agent after installing.</p>
+        </div>
+      </div>
+      <div>
+        <h3><b>2</b><span data-i18n="inst.two">Ask for a sound</span></h3>
+        <div class="create">
+          <div class="tabs" id="briefs">
+            <button aria-pressed="true" data-command="better-sound --browse &quot;footstep snow&quot;" data-hint="hint.effect">Effect</button>
+            <button aria-pressed="false" data-command="better-sound --compose cue.json" data-hint="hint.score">Score</button>
+            <button aria-pressed="false" data-command="better-sound --music lofi --seconds 600 --loop" data-hint="hint.music">Music</button>
+            <button class="clip" data-i18n="copy">Copy</button>
+          </div>
+          <div class="shell"><span aria-hidden="true">$</span><code id="briefCmd"></code></div>
+          <p id="briefHint"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap demo" id="quality">
+    <div>
+      <h2 data-i18n="q.title">Measured on unseen takes.</h2>
+      <p data-i18n="q.text">319 held-out recordings, three renders each. The oracle row is the spread between real takes of the same sound.</p>
+      <a class="link" href="https://github.com/hacimertgokhan/better-sound/blob/main/scripts/evaluate.py" data-i18n="q.link">Run the evaluation →</a>
+    </div>
+    <div class="comparison">
+      <div><strong data-i18n="q.err">Mean error, dB</strong>
+        <button aria-pressed="true" data-metric="mel">Log-mel</button>
+        <button aria-pressed="false" data-metric="flat">Tone / noise</button>
+        <button aria-pressed="false" data-metric="env">Envelope</button></div>
+      <div class="meter"><span data-i18n="q.oracle">Real takes</span><div class="track" data-mel="15.29" data-flat="5.98" data-env="7.61"><i></i></div><output></output></div>
+      <div class="meter"><span>Better Sound 0.5</span><div class="track" data-mel="15.51" data-flat="8.98" data-env="6.11"><i></i></div><output></output></div>
+      <div class="meter best"><span>Better Sound 0.6</span><div class="track" data-mel="14.72" data-flat="6.84" data-env="5.76"><i></i></div><output></output></div>
+      <small data-i18n="q.lower">Lower is better · 154 sound families</small>
+    </div>
+  </section>
+
+  <section class="wrap closeup">
+    <h2 data-i18n="c.title">Ready to make some noise?</h2>
+    <p data-i18n="c.text">Code, trained profiles and previews are Apache-2.0.</p>
+    <a href="#install" data-i18n="c.install">Install Better Sound</a><a href="https://github.com/hacimertgokhan/better-sound/releases/latest" data-i18n="c.notes">Release notes ↗</a>
+  </section>
+</main>
+
+<div class="player" id="player" hidden>
+  <div class="wrap">
+    <button id="toggle" aria-label="Play or pause"></button>
+    <div class="now"><strong id="nowTitle"></strong><small id="nowMeta"></small></div>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <output id="time">0:00</output>
+    <a id="nowDownload" download aria-label="Download WAV">WAV ↓</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap bottomLinks">
+    <div><a class="brand" href="./"><img src="logo.svg" alt="">Better Sound</a><p data-i18n="f.about">An offline sound design studio for AI agents.</p></div>
+    <div><b data-i18n="f.start">Get started</b><a href="#install" data-i18n="nav.install">Install</a><a href="#listen" data-i18n="nav.listen">Listen</a><a href="https://github.com/hacimertgokhan/better-sound#mcp">MCP</a><a href="https://github.com/hacimertgokhan/better-sound/blob/main/better_sound/skill/SKILL.md">Skill</a></div>
+    <div><b data-i18n="f.res">Resources</b><a href="https://github.com/hacimertgokhan/better-sound">GitHub ↗</a><a href="https://github.com/hacimertgokhan/better-sound/releases">Releases ↗</a><a href="https://github.com/hacimertgokhan/better-sound/blob/main/TRAINING.md" data-i18n="f.card">Model card</a></div>
+  </div>
+  <div class="wrap bar"><small>v0.6.0 · Apache-2.0</small><a href="https://github.com/hacimertgokhan/better-sound/issues" data-i18n="f.issues">Report an issue</a><a href="https://github.com/hacimertgokhan/better-sound/blob/main/CONTRIBUTING.md" data-i18n="f.contrib">Contribute</a></div>
+  <a class="wrap signature" href="./" aria-label="Better Sound home"><svg viewBox="0 0 1000 150" aria-hidden="true"><text x="0" y="128" textLength="1000" lengthAdjust="spacingAndGlyphs">Better Sound</text></svg></a>
+</footer>
+</body>
+</html>

@@ -15,7 +15,7 @@ python test_sound.py
 
 - Keep changes focused. Describe how to audition a new sound and what changed in the mix.
 - Keep reference audio out of Git. Document the training source and license in TRAINING.md. Submit aggregate model parameters, scores and original synthesized previews only.
-- For DSP changes, include a deterministic score. Check stereo, mono compatibility, headroom and tail length. Run `python build_gallery.py` when changing previews and review the diff.
+- For DSP changes, include a deterministic score. Check stereo, mono compatibility, headroom and tail length. Run `python build_gallery.py` and `python scripts/build_site.py` when changing previews and review the diff. The listening room in `site/` deploys to GitHub Pages on every push to main.
 - For changes to the acoustic model, run `python scripts/evaluate.py` on the prepared data and report the table against the previous release. Add training audio only when it is CC0 or licensed for training.
 - For music changes, render each genre with a fixed seed and describe what changed in the arrangement or mix.
 - For changes to the synth catalog, rerun `python -m better_sound.train`. Keep evaluation prompts separate from training.

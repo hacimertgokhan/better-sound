@@ -130,4 +130,6 @@ if __name__ == "__main__":
     assert info["genre"] == "boombap" and info["key"] == "F#m"
     assert abs(len(b) / SR - info["bars"] * 4 * 60 / 90) < 1e-3
     assert np.array_equal(b, song("boombap", 20, bpm=90, key="F#m", seed=3, loop=True)[0])
-    print("MCP, source bank, music and previews passed")
+    site = json.loads(Path("site/samples.json").read_text())
+    assert {s["file"] for s in site} == {f"samples/{p.name}" for p in Path("samples").glob("*.wav")}
+    print("MCP, source bank, music, previews and site passed")

@@ -13,6 +13,8 @@
 
 </div>
 
+**[Listen to the previews →](https://hacimertgokhan.github.io/better-sound/)**
+
 > “Make a three-second ice spell. Start with a quiet glass shimmer, sweep from left to right, then land a deep hit at 1.8 seconds. Keep the tail short.”
 
 Use **Codex, Claude Code or OpenCode** to turn a brief into an editable timeline. Ask for another take, move one hit, or change the perspective while keeping the rest of the mix intact.
